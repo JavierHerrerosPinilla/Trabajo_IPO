@@ -1,0 +1,186 @@
+C:\Users\Carmen.Lacave\source\repos\Eventos\obj\Debug\Eventos.csproj.AssemblyReference.cache
+C:\Users\Carmen.Lacave\source\repos\Eventos\obj\Debug\MainWindow.g.cs
+C:\Users\Carmen.Lacave\source\repos\Eventos\obj\Debug\App.g.cs
+C:\Users\Carmen.Lacave\source\repos\Eventos\obj\Debug\Eventos_MarkupCompile.cache
+C:\Users\Carmen.Lacave\source\repos\Eventos\obj\Debug\Eventos_MarkupCompile.lref
+C:\Users\Carmen.Lacave\source\repos\Eventos\bin\Debug\Eventos.exe.config
+C:\Users\Carmen.Lacave\source\repos\Eventos\bin\Debug\Eventos.exe
+C:\Users\Carmen.Lacave\source\repos\Eventos\bin\Debug\Eventos.pdb
+C:\Users\Carmen.Lacave\source\repos\Eventos\obj\Debug\MainWindow.baml
+C:\Users\Carmen.Lacave\source\repos\Eventos\obj\Debug\Eventos.g.resources
+C:\Users\Carmen.Lacave\source\repos\Eventos\obj\Debug\Eventos.Properties.Resources.resources
+C:\Users\Carmen.Lacave\source\repos\Eventos\obj\Debug\Eventos.csproj.GenerateResource.cache
+C:\Users\Carmen.Lacave\source\repos\Eventos\obj\Debug\Eventos.csproj.CoreCompileInputs.cache
+C:\Users\Carmen.Lacave\source\repos\Eventos\obj\Debug\Eventos.exe
+C:\Users\Carmen.Lacave\source\repos\Eventos\obj\Debug\Eventos.pdb
+C:\Users\Carmen.Lacave\Universidad de Castilla-La Mancha\Investigación-Docencia Carmen y Ana - 21-22-WPF\S2-EVENTOS\S2-Eventos-Carmen\Eventos\bin\Debug\Eventos.exe.config
+C:\Users\Carmen.Lacave\Universidad de Castilla-La Mancha\Investigación-Docencia Carmen y Ana - 21-22-WPF\S2-EVENTOS\S2-Eventos-Carmen\Eventos\bin\Debug\Eventos.exe
+C:\Users\Carmen.Lacave\Universidad de Castilla-La Mancha\Investigación-Docencia Carmen y Ana - 21-22-WPF\S2-EVENTOS\S2-Eventos-Carmen\Eventos\bin\Debug\Eventos.pdb
+C:\Users\Carmen.Lacave\Universidad de Castilla-La Mancha\Investigación-Docencia Carmen y Ana - 21-22-WPF\S2-EVENTOS\S2-Eventos-Carmen\Eventos\obj\Debug\Eventos.csproj.AssemblyReference.cache
+C:\Users\Carmen.Lacave\Universidad de Castilla-La Mancha\Investigación-Docencia Carmen y Ana - 21-22-WPF\S2-EVENTOS\S2-Eventos-Carmen\Eventos\obj\Debug\MainWindow.g.cs
+C:\Users\Carmen.Lacave\Universidad de Castilla-La Mancha\Investigación-Docencia Carmen y Ana - 21-22-WPF\S2-EVENTOS\S2-Eventos-Carmen\Eventos\obj\Debug\App.g.cs
+C:\Users\Carmen.Lacave\Universidad de Castilla-La Mancha\Investigación-Docencia Carmen y Ana - 21-22-WPF\S2-EVENTOS\S2-Eventos-Carmen\Eventos\obj\Debug\Eventos_MarkupCompile.cache
+C:\Users\Carmen.Lacave\Universidad de Castilla-La Mancha\Investigación-Docencia Carmen y Ana - 21-22-WPF\S2-EVENTOS\S2-Eventos-Carmen\Eventos\obj\Debug\Eventos_MarkupCompile.lref
+C:\Users\Carmen.Lacave\Universidad de Castilla-La Mancha\Investigación-Docencia Carmen y Ana - 21-22-WPF\S2-EVENTOS\S2-Eventos-Carmen\Eventos\obj\Debug\MainWindow.baml
+C:\Users\Carmen.Lacave\Universidad de Castilla-La Mancha\Investigación-Docencia Carmen y Ana - 21-22-WPF\S2-EVENTOS\S2-Eventos-Carmen\Eventos\obj\Debug\Eventos.g.resources
+C:\Users\Carmen.Lacave\Universidad de Castilla-La Mancha\Investigación-Docencia Carmen y Ana - 21-22-WPF\S2-EVENTOS\S2-Eventos-Carmen\Eventos\obj\Debug\Eventos.Properties.Resources.resources
+C:\Users\Carmen.Lacave\Universidad de Castilla-La Mancha\Investigación-Docencia Carmen y Ana - 21-22-WPF\S2-EVENTOS\S2-Eventos-Carmen\Eventos\obj\Debug\Eventos.csproj.GenerateResource.cache
+C:\Users\Carmen.Lacave\Universidad de Castilla-La Mancha\Investigación-Docencia Carmen y Ana - 21-22-WPF\S2-EVENTOS\S2-Eventos-Carmen\Eventos\obj\Debug\Eventos.csproj.CoreCompileInputs.cache
+C:\Users\Carmen.Lacave\Universidad de Castilla-La Mancha\Investigación-Docencia Carmen y Ana - 21-22-WPF\S2-EVENTOS\S2-Eventos-Carmen\Eventos\obj\Debug\Eventos.exe
+C:\Users\Carmen.Lacave\Universidad de Castilla-La Mancha\Investigación-Docencia Carmen y Ana - 21-22-WPF\S2-EVENTOS\S2-Eventos-Carmen\Eventos\obj\Debug\Eventos.pdb
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10\Eventos\bin\Debug\Eventos.exe.config
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10\Eventos\bin\Debug\Eventos.exe
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10\Eventos\bin\Debug\Eventos.pdb
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10\Eventos\obj\Debug\Eventos.csproj.AssemblyReference.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10\Eventos\obj\Debug\MainWindow.g.cs
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10\Eventos\obj\Debug\App.g.cs
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10\Eventos\obj\Debug\Eventos_MarkupCompile.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10\Eventos\obj\Debug\Eventos_MarkupCompile.lref
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10\Eventos\obj\Debug\MainWindow.baml
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10\Eventos\obj\Debug\Eventos.g.resources
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10\Eventos\obj\Debug\Eventos.Properties.Resources.resources
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10\Eventos\obj\Debug\Eventos.csproj.GenerateResource.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10\Eventos\obj\Debug\Eventos.csproj.CoreCompileInputs.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10\Eventos\obj\Debug\Eventos.exe
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10\Eventos\obj\Debug\Eventos.pdb
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\bin\Debug\Eventos.exe.config
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\bin\Debug\Eventos.exe
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\bin\Debug\Eventos.pdb
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos.csproj.AssemblyReference.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\MainWindow.g.cs
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\App.g.cs
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos_MarkupCompile.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos_MarkupCompile.lref
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\MainWindow.baml
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos.g.resources
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos.Properties.Resources.resources
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos.csproj.GenerateResource.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos.csproj.CoreCompileInputs.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos.exe
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos.pdb
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\bin\Debug\Eventos.exe.config
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\bin\Debug\Eventos.exe
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\bin\Debug\Eventos.pdb
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos.csproj.AssemblyReference.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\MainWindow.g.cs
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\App.g.cs
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos_MarkupCompile.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos_MarkupCompile.lref
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\MainWindow.baml
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos.g.resources
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos.Properties.Resources.resources
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos.csproj.GenerateResource.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos.csproj.CoreCompileInputs.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos.exe
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-CarmenAna-30-10-SOLO GUI\Eventos\obj\Debug\Eventos.pdb
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-GUI-2223-SOLO GUI\Eventos\bin\Debug\Eventos.exe.config
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-GUI-2223-SOLO GUI\Eventos\bin\Debug\Eventos.exe
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-GUI-2223-SOLO GUI\Eventos\bin\Debug\Eventos.pdb
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.csproj.AssemblyReference.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\MainWindow.g.cs
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\App.g.cs
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos_MarkupCompile.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos_MarkupCompile.lref
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\MainWindow.baml
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.g.resources
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.Properties.Resources.resources
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.csproj.GenerateResource.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.csproj.CoreCompileInputs.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.exe
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\2-FINAL-VERSION DESPUES REDISEÑO CARMEN\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.pdb
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\3-NUEVA VERSION-CURSO 2223\S2-Eventos-GUI-2223-SOLO GUI\Eventos\bin\Debug\Eventos.exe.config
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\3-NUEVA VERSION-CURSO 2223\S2-Eventos-GUI-2223-SOLO GUI\Eventos\bin\Debug\Eventos.exe
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\3-NUEVA VERSION-CURSO 2223\S2-Eventos-GUI-2223-SOLO GUI\Eventos\bin\Debug\Eventos.pdb
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\3-NUEVA VERSION-CURSO 2223\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.csproj.AssemblyReference.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\3-NUEVA VERSION-CURSO 2223\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\MainWindow.g.cs
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\3-NUEVA VERSION-CURSO 2223\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\App.g.cs
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\3-NUEVA VERSION-CURSO 2223\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos_MarkupCompile.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\3-NUEVA VERSION-CURSO 2223\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos_MarkupCompile.lref
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\3-NUEVA VERSION-CURSO 2223\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\MainWindow.baml
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\3-NUEVA VERSION-CURSO 2223\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.g.resources
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\3-NUEVA VERSION-CURSO 2223\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.Properties.Resources.resources
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\3-NUEVA VERSION-CURSO 2223\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.csproj.GenerateResource.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\3-NUEVA VERSION-CURSO 2223\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.csproj.CoreCompileInputs.cache
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\3-NUEVA VERSION-CURSO 2223\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.exe
+C:\TRABAJO\MATERIALES PASO A NET-IPO1\21-22\S2-EVENTOS\3-NUEVA VERSION-CURSO 2223\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.pdb
+C:\TRABAJO\DOCENCIA\22-23\IPO1\PRACTICAS\MATERIALES Y SESIONES\S2-EVENTOS\S2-Eventos-GUI-2223-SOLO GUI\Eventos\bin\Debug\Eventos.exe.config
+C:\TRABAJO\DOCENCIA\22-23\IPO1\PRACTICAS\MATERIALES Y SESIONES\S2-EVENTOS\S2-Eventos-GUI-2223-SOLO GUI\Eventos\bin\Debug\Eventos.exe
+C:\TRABAJO\DOCENCIA\22-23\IPO1\PRACTICAS\MATERIALES Y SESIONES\S2-EVENTOS\S2-Eventos-GUI-2223-SOLO GUI\Eventos\bin\Debug\Eventos.pdb
+C:\TRABAJO\DOCENCIA\22-23\IPO1\PRACTICAS\MATERIALES Y SESIONES\S2-EVENTOS\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.csproj.AssemblyReference.cache
+C:\TRABAJO\DOCENCIA\22-23\IPO1\PRACTICAS\MATERIALES Y SESIONES\S2-EVENTOS\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\MainWindow.g.cs
+C:\TRABAJO\DOCENCIA\22-23\IPO1\PRACTICAS\MATERIALES Y SESIONES\S2-EVENTOS\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\App.g.cs
+C:\TRABAJO\DOCENCIA\22-23\IPO1\PRACTICAS\MATERIALES Y SESIONES\S2-EVENTOS\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos_MarkupCompile.cache
+C:\TRABAJO\DOCENCIA\22-23\IPO1\PRACTICAS\MATERIALES Y SESIONES\S2-EVENTOS\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos_MarkupCompile.lref
+C:\TRABAJO\DOCENCIA\22-23\IPO1\PRACTICAS\MATERIALES Y SESIONES\S2-EVENTOS\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\MainWindow.baml
+C:\TRABAJO\DOCENCIA\22-23\IPO1\PRACTICAS\MATERIALES Y SESIONES\S2-EVENTOS\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.g.resources
+C:\TRABAJO\DOCENCIA\22-23\IPO1\PRACTICAS\MATERIALES Y SESIONES\S2-EVENTOS\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.Properties.Resources.resources
+C:\TRABAJO\DOCENCIA\22-23\IPO1\PRACTICAS\MATERIALES Y SESIONES\S2-EVENTOS\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.csproj.GenerateResource.cache
+C:\TRABAJO\DOCENCIA\22-23\IPO1\PRACTICAS\MATERIALES Y SESIONES\S2-EVENTOS\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.csproj.CoreCompileInputs.cache
+C:\TRABAJO\DOCENCIA\22-23\IPO1\PRACTICAS\MATERIALES Y SESIONES\S2-EVENTOS\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.exe
+C:\TRABAJO\DOCENCIA\22-23\IPO1\PRACTICAS\MATERIALES Y SESIONES\S2-EVENTOS\S2-Eventos-GUI-2223-SOLO GUI\Eventos\obj\Debug\Eventos.pdb
+C:\TRABAJO-LOCAL\23-24\IPO1\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\bin\Debug\Eventos.exe.config
+C:\TRABAJO-LOCAL\23-24\IPO1\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\bin\Debug\Eventos.exe
+C:\TRABAJO-LOCAL\23-24\IPO1\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\bin\Debug\Eventos.pdb
+C:\TRABAJO-LOCAL\23-24\IPO1\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos.csproj.AssemblyReference.cache
+C:\TRABAJO-LOCAL\23-24\IPO1\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos.csproj.SuggestedBindingRedirects.cache
+C:\TRABAJO-LOCAL\23-24\IPO1\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\MainWindow.g.cs
+C:\TRABAJO-LOCAL\23-24\IPO1\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\App.g.cs
+C:\TRABAJO-LOCAL\23-24\IPO1\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos_MarkupCompile.cache
+C:\TRABAJO-LOCAL\23-24\IPO1\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos_MarkupCompile.lref
+C:\TRABAJO-LOCAL\23-24\IPO1\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\MainWindow.baml
+C:\TRABAJO-LOCAL\23-24\IPO1\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos.g.resources
+C:\TRABAJO-LOCAL\23-24\IPO1\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos.Properties.Resources.resources
+C:\TRABAJO-LOCAL\23-24\IPO1\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos.csproj.GenerateResource.cache
+C:\TRABAJO-LOCAL\23-24\IPO1\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos.csproj.CoreCompileInputs.cache
+C:\TRABAJO-LOCAL\23-24\IPO1\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos.exe
+C:\TRABAJO-LOCAL\23-24\IPO1\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos.pdb
+C:\Users\Carmen.Lacave\Downloads\S2-Eventos-GUI\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\bin\Debug\Eventos.exe.config
+C:\Users\Carmen.Lacave\Downloads\S2-Eventos-GUI\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\bin\Debug\Eventos.exe
+C:\Users\Carmen.Lacave\Downloads\S2-Eventos-GUI\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\bin\Debug\Eventos.pdb
+C:\Users\Carmen.Lacave\Downloads\S2-Eventos-GUI\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos.csproj.AssemblyReference.cache
+C:\Users\Carmen.Lacave\Downloads\S2-Eventos-GUI\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos.exe.config
+C:\Users\Carmen.Lacave\Downloads\S2-Eventos-GUI\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\MainWindow.g.cs
+C:\Users\Carmen.Lacave\Downloads\S2-Eventos-GUI\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\App.g.cs
+C:\Users\Carmen.Lacave\Downloads\S2-Eventos-GUI\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos_MarkupCompile.cache
+C:\Users\Carmen.Lacave\Downloads\S2-Eventos-GUI\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos_MarkupCompile.lref
+C:\Users\Carmen.Lacave\Downloads\S2-Eventos-GUI\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\MainWindow.baml
+C:\Users\Carmen.Lacave\Downloads\S2-Eventos-GUI\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos.g.resources
+C:\Users\Carmen.Lacave\Downloads\S2-Eventos-GUI\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos.Properties.Resources.resources
+C:\Users\Carmen.Lacave\Downloads\S2-Eventos-GUI\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos.csproj.GenerateResource.cache
+C:\Users\Carmen.Lacave\Downloads\S2-Eventos-GUI\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos.csproj.CoreCompileInputs.cache
+C:\Users\Carmen.Lacave\Downloads\S2-Eventos-GUI\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos.exe
+C:\Users\Carmen.Lacave\Downloads\S2-Eventos-GUI\S2-Eventos-GUI\S2-Eventos-GUI\Eventos\obj\Debug\Eventos.pdb
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\bin\Debug\Eventos.exe.config
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\bin\Debug\Eventos.exe
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\bin\Debug\Eventos.pdb
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\Eventos.csproj.AssemblyReference.cache
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\MainWindow.g.cs
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\App.g.cs
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\Eventos_MarkupCompile.cache
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\MainWindow.baml
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\Eventos.g.resources
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\Eventos.Properties.Resources.resources
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\Eventos.csproj.GenerateResource.cache
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\Eventos.csproj.CoreCompileInputs.cache
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\Eventos.exe
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\Eventos.pdb
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_principal.g.cs
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_principal.baml
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_parcelas.baml
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_parcelas.g.cs
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_disponibilidad.baml
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_disponibilidad.g.cs
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_alojamientos.baml
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_reservas.baml
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_alojamientos.g.cs
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_reservas.g.cs
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_formulario_reserva.baml
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_formulario_reserva.g.cs
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_guias.baml
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_guias.g.cs
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_formulario_empleado.baml
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_formulario_empleado.g.cs
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_actividades.baml
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_actividades.g.cs
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_formulario_actividad.baml
+C:\Users\PC\Downloads\S3-Eventos-GUI\Eventos-GUI\Eventos\obj\Debug\ventana_formulario_actividad.g.cs
