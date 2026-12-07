@@ -1183,22 +1183,22 @@ namespace Eventos
             R("LocAyudaT1Resumen", "Acceso inicial, menú lateral y navegación general", "Sign-in, side navigation, and general layout", "Accesso iniziale, menu laterale e navigazione generale", "Início de sessão, menu lateral e navegação geral");
             R("LocAyudaT1Contenido",
                 "1. Inicia sesión desde la pantalla principal con tus credenciales (por defecto: usuario «admin» y contraseña «ipo1», modificables en Configuración).\n" +
-                "2. Usa el menú lateral izquierdo para moverte entre Inicio, Reservas, Alojamientos, Disponibilidad, Guías y monitores, Actividades, Configuración y Ayuda.\n" +
+                "2. Usa el menú lateral izquierdo para moverte entre Inicio, Reservas, Alojamientos, Disponibilidad, Guías y monitores, Actividades, Configuración y Ayuda (puedes ocultarlo o desplegarlo con el botón ☰ o con Ctrl + M).\n" +
                 "3. En la barra superior derecha verás tu nombre y fotografía de perfil activos; en la barra inferior se indica el módulo abierto.\n" +
                 "4. En los listados, selecciona cualquier tarjeta o fila para ver su ficha completa a la derecha.\n" +
                 "5. En el inicio de sesión y en todos los formularios, los campos u opciones marcados con un asterisco rojo (*) son obligatorios y deben rellenarse o marcarse antes de continuar o guardar.",
                 "1. Sign in from the welcome screen with your credentials (default: username \"admin\" and password \"ipo1\", editable in Settings).\n" +
-                "2. Use the left side menu to switch between Home, Bookings, Accommodations, Availability, Guides & instructors, Activities, Settings, and Help.\n" +
+                "2. Use the left side menu to switch between Home, Bookings, Accommodations, Availability, Guides & instructors, Activities, Settings, and Help (you can collapse or expand it with the ☰ button or Ctrl + M).\n" +
                 "3. The top-right header displays your active display name and profile photo; the bottom bar shows the active module.\n" +
                 "4. In list views, select any card or table row to inspect its full details on the right.\n" +
                 "5. On the sign-in screen and in all forms, fields or option groups marked with a red asterisk (*) are required and must be completed or selected before continuing or saving.",
                 "1. Accedi dalla schermata iniziale con le tue credenziali (predefinite: utente \"admin\" e password \"ipo1\", modificabili in Impostazioni).\n" +
-                "2. Usa il menu laterale sinistro per spostarti tra Home, Prenotazioni, Alloggi, Disponibilità, Guide e istruttori, Attività, Impostazioni e Aiuto.\n" +
+                "2. Usa il menu laterale sinistro per spostarti tra Home, Prenotazioni, Alloggi, Disponibilità, Guide e istruttori, Attività, Impostazioni e Aiuto (puoi nasconderlo o mostrarlo con il pulsante ☰ o con Ctrl + M).\n" +
                 "3. In alto a destra vengono mostrati il tuo nome e la foto profilo attivi; nella barra inferiore è indicato il modulo aperto.\n" +
                 "4. Negli elenchi, seleziona una scheda o riga per consultarne i dettagli completi sulla destra.\n" +
                 "5. Nella schermata di accesso e in tutti i moduli, i campi o i gruppi contrassegnati con un asterisco rosso (*) sono obbligatori e devono essere compilati o selezionati prima di continuare o salvare.",
                 "1. Inicie sessão no ecrã inicial com as suas credenciais (predefinição: utilizador «admin» e palavra-passe «ipo1», editáveis em Configuração).\n" +
-                "2. Utilize o menu lateral esquerdo para navegar entre Início, Reservas, Alojamentos, Disponibilidade, Guias e monitores, Atividades, Configuração e Ajuda.\n" +
+                "2. Utilize o menu lateral esquerdo para navegar entre Início, Reservas, Alojamentos, Disponibilidade, Guias e monitores, Atividades, Configuração e Ajuda (pode ocultá-lo ou mostrá-lo com o botão ☰ ou com Ctrl + M).\n" +
                 "3. No canto superior direito vê o seu nome e fotografia de perfil ativos; na barra inferior é apresentado o módulo aberto.\n" +
                 "4. Nas listas, selecione qualquer cartão ou linha para consultar a ficha completa à direita.\n" +
                 "5. No início de sessão e em todos os formulários, os campos ou opções assinalados com um asterisco vermelho (*) são obrigatórios e têm de ser preenchidos ou marcados antes de continuar ou guardar.");
@@ -1263,19 +1263,19 @@ namespace Eventos
                 "• Consulta de un vistazo el estado diario de cada parcela o bungalow en bloques de 7 días.\n" +
                 "• Los estados combinan color, símbolo y etiqueta textual para máxima accesibilidad cromática: Libre, Reservado, Ocupado, Limpieza y Reparación.\n" +
                 "• Utiliza «Fecha de inicio», «Tipo de alojamiento», «Categoría de parcela» y los botones «❮ Anterior», «Hoy» y «Siguiente ❯» para moverte por el calendario.\n" +
-                "• Haz clic sobre cualquier casilla para ver en la barra inferior el detalle exacto del alojamiento y la fecha.",
+                "• Haz clic sobre cualquier casilla para ver en la barra inferior el detalle exacto del alojamiento y la fecha; si pulsas en una casilla «Libre», te llevará directamente a Reservas con ese alojamiento y día precargados como fecha de entrada.",
                 "• Check the daily status of each pitch or bungalow in 7-day blocks at a glance.\n" +
                 "• Status badges combine color, dot marker, and text label for color-vision accessibility: Available, Reserved, Occupied, Cleaning, and Maintenance.\n" +
                 "• Use \"Start date\", \"Accommodation type\", \"Pitch category\", and the \"❮ Previous\", \"Today\", and \"Next ❯\" buttons to navigate.\n" +
-                "• Click any slot to inspect the exact accommodation, date, and status in the bottom detail bar.",
+                "• Click any slot to inspect the exact accommodation, date, and status in the bottom detail bar; clicking an \"Available\" slot jumps directly to Bookings with that accommodation and day prefilled as the check-in date.",
                 "• Controlla a colpo d'occhio lo stato giornaliero di ogni piazzola o bungalow in blocchi di 7 giorni.\n" +
                 "• Gli stati combinano colore, marcatore ed etichetta testuale per l'accessibilità cromatica: Libero, Prenotato, Occupato, Pulizia e Riparazione.\n" +
                 "• Usa \"Data di inizio\", \"Tipo di alloggio\", \"Categoria piazzola\" e i pulsanti \"❮ Precedente\", \"Oggi\" e \"Successivo ❯\" per navigare.\n" +
-                "• Clicca su qualsiasi casella per visualizzare nella barra inferiore i dettagli esatti di alloggio, data e stato.",
+                "• Clicca su qualsiasi casella per visualizzare nella barra inferiore i dettagli esatti di alloggio, data e stato; cliccando su una casella «Libero» si apre direttamente Prenotazioni con quell'alloggio e giorno preimpostati come data di arrivo.",
                 "• Consulte rapidamente o estado diário de cada parcela ou bungalow em blocos de 7 dias.\n" +
                 "• Os estados combinam cor, marcador e texto para acessibilidade cromática: Livre, Reservado, Ocupado, Limpeza e Reparação.\n" +
                 "• Utilize «Data de início», «Tipo de alojamento», «Categoria de parcela» e os botões «❮ Anterior», «Hoje» e «Seguinte ❯» para navegar.\n" +
-                "• Clique em qualquer célula para ver na barra inferior o detalhe exato do alojamento e data.");
+                "• Clique em qualquer célula para ver na barra inferior o detalhe exato do alojamento e data; ao clicar numa célula «Livre», abre diretamente Reservas com esse alojamento e dia pré-preenchidos como data de entrada.");
             R("LocAyudaT4Consejo",
                 "Los colores de disponibilidad se adaptan automáticamente al tema activo, incluidos los modos Deuteranopía, Tritanopía y Alto contraste.",
                 "Availability status colors adapt automatically to the active theme, including Deuteranopia, Tritanopia, and High contrast modes.",
@@ -1361,24 +1361,28 @@ namespace Eventos
             R("LocAyudaT8Resumen", "Teclas rápidas, guardado y resolución de dudas comunes", "Shortcut keys, saving behavior, and common questions", "Tasti rapidi, salvataggio e dubbi comuni", "Teclas rápidas, gravação e dúvidas comuns");
             R("LocAyudaT8Contenido",
                 "• F1: abre directamente esta pestaña de Ayuda desde cualquier pantalla.\n" +
+                "• Ctrl + M: oculta o vuelve a mostrar el menú lateral izquierdo.\n" +
                 "• Tab / Mayús + Tab: navega ordenadamente entre controles de formularios y filtros.\n" +
                 "• Enter: confirma el botón principal en el inicio de sesión y en las ventanas modales.\n" +
                 "• Esc: cierra las ventanas de formulario, el visor ampliado de fotos y los diálogos de perfil/contraseña.\n" +
                 "• ¿Qué significa el asterisco rojo (*) en los formularios? Indica que ese campo o grupo de selección es obligatorio y debe rellenarse o marcarse antes de continuar o guardar.\n" +
                 "• ¿Dónde se guarda mi configuración? Al pulsar «Guardar cambios», tus preferencias y credenciales se almacenan localmente en tu perfil de usuario de Windows (%LocalAppData%\\ValleVerde\\configuracion.xml).",
                 "• F1: opens this Help tab directly from anywhere in the main window.\n" +
+                "• Ctrl + M: collapses or expands the left side navigation menu.\n" +
                 "• Tab / Shift + Tab: moves keyboard focus sequentially across filters and form inputs.\n" +
                 "• Enter: submits the primary button on the sign-in screen and modal dialogs.\n" +
                 "• Esc: closes modal edit forms, the enlarged photo viewer, and profile/password dialogs.\n" +
                 "• What does the red asterisk (*) mean in forms? It marks fields or selection groups that are required and must be filled in or checked before continuing or saving.\n" +
                 "• Where are settings saved? Clicking \"Save changes\" stores your preferences and credentials locally under your Windows user profile (%LocalAppData%\\ValleVerde\\configuracion.xml).",
                 "• F1: apre direttamente questa scheda Aiuto da qualsiasi schermata principale.\n" +
+                "• Ctrl + M: nasconde o mostra il menu laterale sinistro.\n" +
                 "• Tab / Maiusc + Tab: sposta il focus della tastiera in ordine tra filtri e campi.\n" +
                 "• Invio: conferma il pulsante principale nella schermata di accesso e nelle finestre modali.\n" +
                 "• Esc: chiude i moduli modali, il visualizzatore foto ingrandito e i dialoghi di profilo/password.\n" +
                 "• Cosa significa l'asterisco rosso (*) nei moduli? Indica che quel campo o gruppo di selezione è obbligatorio e deve essere compilato o selezionato prima di continuare o salvare.\n" +
                 "• Dove vengono salvate le impostazioni? Cliccando su \"Salva modifiche\", preferenze e credenziali vengono salvate localmente in %LocalAppData%\\ValleVerde\\configuracion.xml.",
                 "• F1: abre diretamente este separador de Ajuda a partir de qualquer ecrã principal.\n" +
+                "• Ctrl + M: oculta ou volta a mostrar o menu lateral esquerdo.\n" +
                 "• Tab / Shift + Tab: navega pelo teclado entre filtros e campos de formulário.\n" +
                 "• Enter: confirma o botão principal no início de sessão e nas janelas modais.\n" +
                 "• Esc: fecha formulários modais, o visualizador ampliado de fotos e os diálogos de perfil/palavra-passe.\n" +

@@ -1,0 +1,94 @@
+TRABAJO IPO I - PROTOTIPO DE GESTIÓN DE COMPLEJO TURÍSTICO RURAL «VALLE VERDE»
+===============================================================================
+
+Autores
+-------
+Integrantes del grupo (Grado en Ingeniería Informática - ESI, UCLM):
+- Javier Herreros Pinilla (50 %)
+- Miguel Gómez-Carreño Rodríguez-Escalona (50 %)
+
+Asignatura: Interacción Persona-Ordenador I
+Curso académico: 2026/2027
+
+Aplicación
+----------
+Prototipo interactivo de escritorio desarrollado en C# y WPF (.NET Framework 4.7.2)
+para la gestión integral del complejo turístico rural «Valle Verde»:
+reservas, alojamientos (parcelas y bungalows), calendario semanal de disponibilidad,
+empleados temporales (guías y monitores), actividades de verano, centro de ayuda
+y panel completo de configuración y accesibilidad en tiempo real.
+
+Requisitos del entorno
+----------------------
+- Windows 10 / 11 con .NET Framework 4.7.2 o superior.
+- Visual Studio 2019 / 2022 con la carga de trabajo «Desarrollo de escritorio .NET».
+
+Cómo compilar y ejecutar
+------------------------
+1. Abrir `Mezcla\Eventos.sln` en Visual Studio (o compilar con MSBuild en Debug/Release).
+2. Compilar la solución (`Ctrl+Mayús+B`) y ejecutar (`F5` o `Ctrl+F5`), o abrir
+   directamente `Mezcla\bin\Debug\Eventos.exe`.
+3. Iniciar sesión con los datos de acceso predeterminados.
+
+Datos de autenticación por defecto
+----------------------------------
+Usuario: admin
+Contraseña: ipo1
+
+(Desde el módulo «Configuración» es posible editar el nombre visible, usuario,
+fotografía de perfil y contraseña, y conservar los cambios para próximos inicios
+pulsando el botón «Guardar cambios».)
+
+Funcionalidades principales implementadas
+-----------------------------------------
+- Inicio de sesión (`MainWindow`): validación visual de credenciales, botón para
+  mostrar/ocultar contraseña, ayuda de recuperación y campos obligatorios con '*'.
+- Ventana principal (`ventana_principal`): cabecera con usuario y foto activos,
+  menú lateral izquierdo plegable/desplegable (botón ☰ o atajo Ctrl+M), barra de
+  estado inferior y cierre de sesión con diálogo de confirmación.
+- Reservas (`control_reservas`): filtros por fecha, alojamiento y texto, alta,
+  edición y cancelación; validación de teléfono obligatorio, correo opcional,
+  fechas coherentes, capacidad máxima, estancia mínima en bungalows y solapamientos.
+- Alojamientos (`control_alojamiento`): gestión Master/Detail de parcelas (tipos,
+  tarifas por temporada baja/media/alta, zona, distancias y servicios) y bungalows
+  (superficie, capacidad, estancia mínima opcional, equipamiento y galería de
+  fotografías con vista ampliada).
+- Disponibilidad (`control_disponibilidad`): calendario semanal navegable con 5
+  estados accesibles (color + punto + texto: Libre, Reservado, Ocupado, Limpieza
+  y Reparación). Al hacer clic sobre una casilla «Libre» se abre directamente el
+  apartado de Reservas con ese alojamiento y día como fecha de entrada.
+- Guías y monitores (`control_guias`): gestión Master/Detail con filtros por
+  función, idioma y disponibilidad, foto desde archivo, formación y restricciones.
+- Actividades (`control_actividades`): gestión Master/Detail con filtros por área,
+  destinatarios, monitor y día; validación de horas HH:mm, cupos, monitores,
+  días y al menos una tarifa (hora o mes).
+- Configuración y accesibilidad (`control_configuracion`):
+  * 5 temas en vivo: Original, Oscuro, Alto contraste, Deuteranopía y Tritanopía.
+  * 4 idiomas en vivo: Español, English, Italiano y Português.
+  * 3 tamaños de texto en vivo: Pequeño (0.85x), Mediano (1.00x) y Grande (1.20x).
+  * 5 fuentes tipográficas en vivo: Segoe UI, Arial, Verdana, Tahoma y Times New Roman.
+  * Gestión de cuenta: Editar perfil, Cambiar contraseña y Cambiar/Quitar foto.
+  * «Guardar cambios» guarda preferencias y cuenta en
+    %LocalAppData%\ValleVerde\configuracion.xml.
+  * «Restaurar valores» devuelve apariencia e idioma a sus valores iniciales
+    conservando intactos perfil, foto y contraseña.
+- Ayuda, tooltips y campos obligatorios (`control_ayuda`, `FormatoObligatorio`):
+  * Centro de ayuda buscable con 8 temas y atajo F1 desde cualquier módulo.
+  * Tooltips localizados en todos los controles interactivos de la aplicación.
+  * Todos los campos obligatorios y sus leyendas están marcados con un asterisco
+    rojo (*) adaptado a cada tema y explicado en la pestaña de Ayuda.
+
+Atajos de teclado
+-----------------
+- F1           : Abrir la pestaña de Ayuda.
+- Ctrl + M     : Ocultar o mostrar el menú lateral izquierdo.
+- Tab / Shift+Tab : Navegar entre controles y filtros.
+- Enter        : Confirmar la acción principal en el login y en diálogos modales.
+- Esc          : Cerrar formularios modales, visor de fotos y diálogos de cuenta.
+
+Observaciones sobre persistencia
+--------------------------------
+- La configuración visual, idioma, perfil, fotografía y contraseña se guardan en
+  %LocalAppData%\ValleVerde\configuracion.xml al pulsar «Guardar cambios».
+- Los datos de demostración de reservas, parcelas, bungalows, empleados y
+  actividades se mantienen en memoria durante la sesión.
