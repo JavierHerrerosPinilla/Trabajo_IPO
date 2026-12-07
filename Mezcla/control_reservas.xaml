@@ -1,0 +1,313 @@
+<UserControl x:Class="Eventos.control_reservas"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource ThemeAppBg}"
+             FontFamily="{DynamicResource ThemeFontFamily}"
+             FontSize="{DynamicResource FontSizeBase}">
+
+    <UserControl.Resources>
+
+        <Style x:Key="BotonVerde" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentFg}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,10,5"/>
+        </Style>
+
+        <Style x:Key="BotonSecundario"
+               TargetType="Button"
+               BasedOn="{StaticResource BotonVerde}">
+
+            <Setter Property="Background" Value="{DynamicResource ThemeSurface}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid Margin="30,25,30,20">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- TÍTULO DEL APARTADO -->
+
+        <StackPanel Grid.Row="0"
+                    Margin="0,0,0,25">
+
+            <TextBlock Text="{DynamicResource LocResTitulo}"
+                       FontSize="{DynamicResource FontSize30}"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource ThemeTextPrimary}"/>
+
+            <TextBlock
+                Text="{DynamicResource LocResSubtitulo}"
+                FontSize="{DynamicResource FontSize16}"
+                Foreground="{DynamicResource ThemeTextSecondary}"
+                TextWrapping="Wrap"
+                Margin="0,10,0,0"/>
+
+        </StackPanel>
+
+        <!-- FILTROS -->
+
+        <Border Grid.Row="1"
+                Background="{DynamicResource ThemeSurface}"
+                CornerRadius="10"
+                BorderBrush="{DynamicResource ThemeBorder}"
+                BorderThickness="1"
+                Padding="18"
+                Margin="0,0,0,18">
+
+            <WrapPanel>
+
+                <!-- FECHA DESDE -->
+
+                <StackPanel Margin="0,0,18,10">
+
+                    <TextBlock Text="{DynamicResource LocResDesde}"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource ThemeTextPrimary}"
+                               Margin="0,0,0,5"/>
+
+                    <DatePicker x:Name="dpDesde"
+                                Width="155"
+                                MinHeight="32"
+                                ToolTip="{DynamicResource LocTipResDesde}"
+                                SelectedDateChanged="Filtro_Changed"/>
+
+                </StackPanel>
+
+                <!-- FECHA HASTA -->
+
+                <StackPanel Margin="0,0,18,10">
+
+                    <TextBlock Text="{DynamicResource LocResHasta}"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource ThemeTextPrimary}"
+                               Margin="0,0,0,5"/>
+
+                    <DatePicker x:Name="dpHasta"
+                                Width="155"
+                                MinHeight="32"
+                                ToolTip="{DynamicResource LocTipResHasta}"
+                                SelectedDateChanged="Filtro_Changed"/>
+
+                </StackPanel>
+
+                <!-- ALOJAMIENTO -->
+
+                <StackPanel Margin="0,0,18,10">
+
+                    <TextBlock Text="{DynamicResource LocResAlojamiento}"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource ThemeTextPrimary}"
+                               Margin="0,0,0,5"/>
+
+                    <ComboBox x:Name="cmbAlojamiento"
+                              Width="175"
+                              MinHeight="32"
+                              ToolTip="{DynamicResource LocTipResAloj}"
+                              SelectionChanged="Filtro_Changed">
+
+                        <ComboBoxItem Content="{DynamicResource LocComunTodos}" Tag="Todos"/>
+                        <ComboBoxItem Content="P-01"/>
+                        <ComboBoxItem Content="P-02"/>
+                        <ComboBoxItem Content="M-01"/>
+                        <ComboBoxItem Content="D-01"/>
+                        <ComboBoxItem Content="A-01"/>
+                        <ComboBoxItem Content="B-01"/>
+                        <ComboBoxItem Content="B-02"/>
+                        <ComboBoxItem Content="B-03"/>
+
+                    </ComboBox>
+
+                </StackPanel>
+
+                <!-- BUSCAR CLIENTE -->
+
+                <StackPanel Margin="0,0,18,10">
+
+                    <TextBlock Text="{DynamicResource LocResBuscarCliente}"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource ThemeTextPrimary}"
+                               Margin="0,0,0,5"/>
+
+                    <TextBox x:Name="txtBuscarCliente"
+                             Width="205"
+                             MinHeight="32"
+                             Padding="7,5"
+                             ToolTip="{DynamicResource LocTipResBuscar}"
+                             TextChanged="Filtro_Changed"/>
+
+                </StackPanel>
+
+                <!-- LIMPIAR FILTROS -->
+
+                <Button Content="{DynamicResource LocComunLimpiarFiltros}"
+                        Style="{StaticResource BotonSecundario}"
+                        Height="36"
+                        MinWidth="145"
+                        Padding="12,5"
+                        VerticalAlignment="Bottom"
+                        Margin="0,0,0,10"
+                        ToolTip="{DynamicResource LocTipLimpiarFiltros}"
+                        Click="btnLimpiarFiltros_Click"/>
+
+            </WrapPanel>
+
+        </Border>
+
+        <!-- LISTADO Y ACCIONES DE RESERVAS -->
+
+        <Border Grid.Row="2"
+                Background="{DynamicResource ThemeSurface}"
+                CornerRadius="10"
+                BorderBrush="{DynamicResource ThemeBorder}"
+                BorderThickness="1"
+                Padding="15">
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- CABECERA DEL LISTADO -->
+
+                <Grid Grid.Row="0"
+                      Margin="0,0,0,15">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               Text="{DynamicResource LocResListado}"
+                               FontSize="{DynamicResource FontSize20}"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource ThemeTextPrimary}"
+                               TextWrapping="Wrap"
+                               VerticalAlignment="Center"
+                               Margin="0,0,15,0"/>
+
+                    <!-- BOTONES JUNTO AL LISTADO -->
+
+                    <WrapPanel Grid.Column="1"
+                               MaxWidth="420"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center">
+
+                        <Button x:Name="btnNuevaReserva"
+                                Content="{DynamicResource LocResNueva}"
+                                Style="{StaticResource BotonVerde}"
+                                ToolTip="{DynamicResource LocResNuevaTip}"
+                                Click="btnNuevaReserva_Click"/>
+
+                        <Button x:Name="btnEditarReserva"
+                                Content="{DynamicResource LocResEditar}"
+                                Style="{StaticResource BotonSecundario}"
+                                ToolTip="{DynamicResource LocResEditarTip}"
+                                IsEnabled="False"
+                                Click="btnEditarReserva_Click"/>
+
+                        <Button x:Name="btnCancelarReserva"
+                                Content="{DynamicResource LocResCancelar}"
+                                Style="{StaticResource BotonSecundario}"
+                                ToolTip="{DynamicResource LocResCancelarTip}"
+                                Margin="0,0,0,5"
+                                IsEnabled="False"
+                                Click="btnCancelarReserva_Click"/>
+
+                    </WrapPanel>
+
+                </Grid>
+
+                <!-- TABLA DE RESERVAS -->
+
+                <DataGrid Grid.Row="1"
+                          x:Name="dgReservas"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          SelectionUnit="FullRow"
+                          CanUserAddRows="False"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="{DynamicResource ThemeBorder}"
+                          HeadersVisibility="Column"
+                          RowHeight="43"
+                          ColumnHeaderHeight="42"
+                          Background="{DynamicResource ThemeSurface}"
+                          BorderThickness="0"
+                          HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Auto"
+                          SelectionChanged="dgReservas_SelectionChanged">
+
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn x:Name="colId"
+                                            Header="ID"
+                                            Binding="{Binding Id}"
+                                            Width="80"/>
+
+                        <DataGridTextColumn x:Name="colCliente"
+                                            Header="Cliente"
+                                            Binding="{Binding Cliente}"
+                                            Width="*"
+                                            MinWidth="140"/>
+
+                        <DataGridTextColumn x:Name="colAlojamiento"
+                                            Header="Alojamiento"
+                                            Binding="{Binding Alojamiento}"
+                                            Width="115"/>
+
+                        <DataGridTextColumn x:Name="colEntrada"
+                                            Header="Entrada"
+                                            Binding="{Binding Entrada, StringFormat=dd/MM/yyyy}"
+                                            Width="115"/>
+
+                        <DataGridTextColumn x:Name="colSalida"
+                                            Header="Salida"
+                                            Binding="{Binding Salida, StringFormat=dd/MM/yyyy}"
+                                            Width="115"/>
+
+                        <DataGridTextColumn x:Name="colOcupantes"
+                                            Header="Ocupantes"
+                                            Binding="{Binding Ocupantes}"
+                                            Width="95"/>
+
+                        <DataGridTextColumn x:Name="colEstado"
+                                            Header="Estado"
+                                            Binding="{Binding EstadoVisible}"
+                                            Width="120"/>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+            </Grid>
+
+        </Border>
+
+        <!-- NÚMERO DE RESERVAS -->
+
+        <TextBlock Grid.Row="3"
+                   x:Name="txtNumeroReservas"
+                   Foreground="{DynamicResource ThemeTextSecondary}"
+                   FontSize="{DynamicResource FontSize14}"
+                   Margin="0,15,0,0"/>
+
+    </Grid>
+
+</UserControl>

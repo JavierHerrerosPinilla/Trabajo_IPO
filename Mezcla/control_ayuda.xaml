@@ -1,0 +1,447 @@
+<UserControl x:Class="Eventos.control_ayuda"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Eventos"
+             Background="{DynamicResource ThemeAppBg}"
+             Foreground="{DynamicResource ThemeTextPrimary}"
+             FontFamily="{DynamicResource ThemeFontFamily}"
+             FontSize="{DynamicResource FontSizeBase}">
+
+    <UserControl.Resources>
+
+        <!-- TARJETAS -->
+
+        <Style x:Key="EstiloTarjeta" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurface}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+
+        <!-- TÍTULOS -->
+
+        <Style x:Key="EstiloTitulo" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSize18}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+        </Style>
+
+        <!-- BOTÓN SECUNDARIO -->
+
+        <Style x:Key="BotonSecundario" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurface}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="{DynamicResource FontSize14}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <!-- ELEMENTOS DE LA LISTA DE TEMAS -->
+
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Margin" Value="0,3"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="bordeElemento"
+                                Background="{DynamicResource ThemeSurface}"
+                                BorderBrush="{DynamicResource ThemeSurfaceAlt}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bordeElemento"
+                                        Property="Background"
+                                        Value="{DynamicResource ThemeListHoverBg}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="bordeElemento"
+                                        Property="Background"
+                                        Value="{DynamicResource ThemeListSelectedBg}"/>
+                                <Setter TargetName="bordeElemento"
+                                        Property="BorderBrush"
+                                        Value="{DynamicResource ThemeAccentSoft}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="bordeElemento"
+                                        Property="BorderBrush"
+                                        Value="{DynamicResource ThemeAccent}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid Margin="30,25,30,20">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- CABECERA -->
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,22">
+
+            <TextBlock Text="{DynamicResource LocAyudaTitulo}"
+                       FontSize="{DynamicResource FontSize30}"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource ThemeTextPrimary}"/>
+
+            <TextBlock Text="{DynamicResource LocAyudaSubtitulo}"
+                       FontSize="{DynamicResource FontSize16}"
+                       Foreground="{DynamicResource ThemeTextSecondary}"
+                       TextWrapping="Wrap"
+                       Margin="0,10,0,0"/>
+
+        </StackPanel>
+
+        <!-- BARRA DE BÚSQUEDA -->
+
+        <Border Grid.Row="1"
+                Style="{StaticResource EstiloTarjeta}"
+                Margin="0,0,0,18">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0"
+                            Margin="0,0,16,0">
+
+                    <TextBlock Text="{DynamicResource LocAyudaBuscar}"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource ThemeTextPrimary}"
+                               Margin="0,0,0,6"/>
+
+                    <TextBox x:Name="txtBuscarAyuda"
+                             MinHeight="35"
+                             Padding="10,5"
+                             FontSize="{DynamicResource FontSize14}"
+                             VerticalContentAlignment="Center"
+                             ToolTip="{DynamicResource LocAyudaBuscarTip}"
+                             AutomationProperties.Name="{DynamicResource LocAyudaBuscar}"
+                             TextChanged="txtBuscarAyuda_TextChanged"/>
+
+                </StackPanel>
+
+                <Button x:Name="btnLimpiarBusqueda"
+                        Grid.Column="1"
+                        Content="{DynamicResource LocAyudaLimpiar}"
+                        Style="{StaticResource BotonSecundario}"
+                        MinHeight="35"
+                        VerticalAlignment="Bottom"
+                        ToolTip="{DynamicResource LocTipAyudaLimpiar}"
+                        Margin="0,0,18,0"
+                        Click="btnLimpiarBusqueda_Click"/>
+
+                <TextBlock x:Name="txtNumeroTemas"
+                           Grid.Column="2"
+                           Foreground="{DynamicResource ThemeTextSecondary}"
+                           FontSize="{DynamicResource FontSize14}"
+                           VerticalAlignment="Bottom"
+                           Margin="0,0,0,7"/>
+
+            </Grid>
+
+        </Border>
+
+        <!-- LISTADO DE TEMAS Y CONTENIDO -->
+
+        <Grid Grid.Row="2">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="2.2*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- LISTADO IZQUIERDO -->
+
+            <Border Grid.Column="0"
+                    Style="{StaticResource EstiloTarjeta}"
+                    Margin="0,0,10,0">
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                               Text="{DynamicResource LocAyudaListadoTitulo}"
+                               Style="{StaticResource EstiloTitulo}"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,14"/>
+
+                    <ListBox x:Name="lstTemas"
+                             Grid.Row="1"
+                             BorderThickness="0"
+                             Background="Transparent"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             SelectionChanged="lstTemas_SelectionChanged">
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding Icono}"
+                                               FontFamily="Segoe MDL2 Assets"
+                                               FontSize="20"
+                                               Foreground="{DynamicResource ThemeAccent}"
+                                               VerticalAlignment="Top"
+                                               Margin="0,2,12,0"/>
+
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding TituloVisible}"
+                                                   FontSize="{DynamicResource FontSize15}"
+                                                   FontWeight="Bold"
+                                                   Foreground="{DynamicResource ThemeTextPrimary}"
+                                                   TextWrapping="Wrap"/>
+
+                                        <TextBlock Text="{Binding ResumenVisible}"
+                                                   FontSize="{DynamicResource FontSize12}"
+                                                   Foreground="{DynamicResource ThemeTextSecondary}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+
+                    </ListBox>
+
+                    <TextBlock x:Name="txtSinResultados"
+                               Grid.Row="1"
+                               Text="{DynamicResource LocAyudaSinResultados}"
+                               FontSize="{DynamicResource FontSize14}"
+                               Foreground="{DynamicResource ThemeTextSecondary}"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"
+                               Margin="12"
+                               Visibility="Collapsed"/>
+
+                </Grid>
+
+            </Border>
+
+            <!-- DETALLE DERECHO -->
+
+            <Grid Grid.Column="1" Margin="10,0,0,0">
+
+                <Border x:Name="panelSinTema"
+                        Style="{StaticResource EstiloTarjeta}"
+                        Visibility="Collapsed">
+
+                    <TextBlock Text="{DynamicResource LocAyudaSinResultados}"
+                               Foreground="{DynamicResource ThemeTextSecondary}"
+                               FontSize="{DynamicResource FontSize16}"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"/>
+
+                </Border>
+
+                <ScrollViewer x:Name="scrollDetalleAyuda"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              Visibility="Visible">
+
+                    <StackPanel x:Name="panelDetalleAyuda">
+
+                        <!-- TARJETA DEL TEMA SELECCIONADO -->
+
+                        <Border Style="{StaticResource EstiloTarjeta}"
+                                Margin="0,0,0,15">
+
+                            <StackPanel>
+
+                                <StackPanel Orientation="Horizontal"
+                                            Margin="0,0,0,6">
+
+                                    <TextBlock Text="{Binding Icono}"
+                                               FontFamily="Segoe MDL2 Assets"
+                                               FontSize="26"
+                                               Foreground="{DynamicResource ThemeAccent}"
+                                               VerticalAlignment="Center"
+                                               Margin="0,0,12,0"/>
+
+                                    <TextBlock Text="{Binding TituloVisible}"
+                                               Style="{StaticResource EstiloTitulo}"
+                                               FontSize="{DynamicResource FontSize23}"
+                                               TextWrapping="Wrap"
+                                               VerticalAlignment="Center"/>
+
+                                </StackPanel>
+
+                                <TextBlock Text="{Binding ResumenVisible}"
+                                           FontSize="{DynamicResource FontSize14}"
+                                           Foreground="{DynamicResource ThemeTextSecondary}"
+                                           TextWrapping="Wrap"
+                                           Margin="0,2,0,15"/>
+
+                                <Separator Margin="0,0,0,16"
+                                           Background="{DynamicResource ThemeBorder}"/>
+
+                                <TextBlock Text="{DynamicResource LocAyudaPasosTitulo}"
+                                           Style="{StaticResource EstiloTitulo}"
+                                           Margin="0,0,0,12"/>
+
+                                <TextBlock local:FormatoObligatorio.Texto="{Binding ContenidoVisible}"
+                                           FontSize="{DynamicResource FontSize14}"
+                                           Foreground="{DynamicResource ThemeTextPrimary}"
+                                           TextWrapping="Wrap"
+                                           LineHeight="{DynamicResource FontLineHeight24}"
+                                           Margin="0,0,0,18"/>
+
+                                <!-- CONSEJO DESTACADO -->
+
+                                <Border Background="{DynamicResource ThemeSurfaceAlt}"
+                                        BorderBrush="{DynamicResource ThemeAccent}"
+                                        BorderThickness="4,0,0,0"
+                                        CornerRadius="4"
+                                        Padding="14,12">
+
+                                    <StackPanel>
+
+                                        <StackPanel Orientation="Horizontal"
+                                                    Margin="0,0,0,6">
+
+                                            <TextBlock Text="&#xE82F;"
+                                                       FontFamily="Segoe MDL2 Assets"
+                                                       FontSize="16"
+                                                       Foreground="{DynamicResource ThemeAccent}"
+                                                       VerticalAlignment="Center"
+                                                       Margin="0,0,8,0"/>
+
+                                            <TextBlock Text="{DynamicResource LocAyudaConsejoTitulo}"
+                                                       FontSize="{DynamicResource FontSize14}"
+                                                       FontWeight="Bold"
+                                                       Foreground="{DynamicResource ThemeTextPrimary}"
+                                                       VerticalAlignment="Center"/>
+
+                                        </StackPanel>
+
+                                        <TextBlock Text="{Binding ConsejoVisible}"
+                                                   FontSize="{DynamicResource FontSize14}"
+                                                   Foreground="{DynamicResource ThemeTextPrimary}"
+                                                   TextWrapping="Wrap"/>
+
+                                    </StackPanel>
+
+                                </Border>
+
+                            </StackPanel>
+
+                        </Border>
+
+                        <!-- TARJETA INFERIOR DE INFORMACIÓN DEL SISTEMA -->
+
+                        <Border Style="{StaticResource EstiloTarjeta}">
+
+                            <StackPanel>
+
+                                <TextBlock Text="{DynamicResource LocAyudaInfoSistema}"
+                                           Style="{StaticResource EstiloTitulo}"
+                                           Margin="0,0,0,14"/>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{DynamicResource LocCfgAutores}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource ThemeTextPrimary}"/>
+                                        <TextBlock Text="Javier Herreros Pinilla y Miguel Gómez-Carreño Rodríguez-Escalona"
+                                                   Foreground="{DynamicResource ThemeTextSecondary}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,4,0,12"/>
+
+                                        <TextBlock Text="{DynamicResource LocCfgAsignatura}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource ThemeTextPrimary}"/>
+                                        <TextBlock Text="{DynamicResource LocCfgAsignaturaValor}"
+                                                   Foreground="{DynamicResource ThemeTextSecondary}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,4,0,0"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="{DynamicResource LocCfgUniversidad}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource ThemeTextPrimary}"/>
+                                        <TextBlock Text="Universidad de Castilla-La Mancha"
+                                                   Foreground="{DynamicResource ThemeTextSecondary}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,4,0,12"/>
+
+                                        <TextBlock Text="{DynamicResource LocCfgCurso}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource ThemeTextPrimary}"/>
+                                        <TextBlock Text="{DynamicResource LocCfgVersion}"
+                                                   Foreground="{DynamicResource ThemeTextSecondary}"
+                                                   Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Separator Margin="0,14,0,12"
+                                           Background="{DynamicResource ThemeBorder}"/>
+
+                                <TextBlock Text="{DynamicResource LocAyudaAtajoF1}"
+                                           FontSize="{DynamicResource FontSize13}"
+                                           Foreground="{DynamicResource ThemeTextSecondary}"
+                                           TextWrapping="Wrap"/>
+
+                                <TextBlock local:FormatoObligatorio.Texto="{DynamicResource LocAyudaLeyendaObligatorios}"
+                                           FontSize="{DynamicResource FontSize13}"
+                                           Foreground="{DynamicResource ThemeTextSecondary}"
+                                           TextWrapping="Wrap"
+                                           Margin="0,6,0,0"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                    </StackPanel>
+
+                </ScrollViewer>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

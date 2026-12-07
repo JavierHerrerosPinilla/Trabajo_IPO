@@ -1,0 +1,1098 @@
+<UserControl x:Class="Eventos.control_alojamientos"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource ThemeAppBg}"
+             Foreground="{DynamicResource ThemeTextPrimary}"
+             FontFamily="{DynamicResource ThemeFontFamily}"
+             FontSize="{DynamicResource FontSizeBase}">
+
+    <UserControl.Resources>
+
+        <!-- TARJETAS -->
+
+        <Style x:Key="EstiloTarjeta" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurface}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+
+        <!-- TÍTULOS -->
+
+        <Style x:Key="EstiloTitulo" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSize18}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+        </Style>
+
+        <!-- BOTONES DE SECCIÓN -->
+
+        <Style x:Key="EstiloBotonSeccion" TargetType="Button">
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="FontSize" Value="{DynamicResource FontSize16}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+        </Style>
+
+        <!-- BOTONES DE GESTIÓN -->
+
+        <Style x:Key="BotonVerde" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentFg}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style x:Key="BotonSecundario"
+               TargetType="Button"
+               BasedOn="{StaticResource BotonVerde}">
+
+            <Setter Property="Background" Value="{DynamicResource ThemeSurface}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="BotonEliminar"
+               TargetType="Button"
+               BasedOn="{StaticResource BotonSecundario}">
+
+            <Setter Property="Foreground" Value="{DynamicResource ThemeDanger}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeDanger}"/>
+        </Style>
+
+        <!-- ELEMENTOS DE LAS LISTAS -->
+
+        <Style TargetType="ListBoxItem">
+
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Margin" Value="0,3"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment"
+                    Value="Stretch"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+
+                        <Border x:Name="bordeElemento"
+                                Background="{DynamicResource ThemeSurface}"
+                                BorderBrush="{DynamicResource ThemeSurfaceAlt}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+                                <Setter TargetName="bordeElemento"
+                                        Property="Background"
+                                        Value="{DynamicResource ThemeListHoverBg}"/>
+                            </Trigger>
+
+                            <Trigger Property="IsSelected"
+                                     Value="True">
+                                <Setter TargetName="bordeElemento"
+                                        Property="Background"
+                                        Value="{DynamicResource ThemeListSelectedBg}"/>
+                                <Setter TargetName="bordeElemento"
+                                        Property="BorderBrush"
+                                        Value="{DynamicResource ThemeAccentSoft}"/>
+                            </Trigger>
+
+                            <Trigger Property="IsKeyboardFocused"
+                                     Value="True">
+                                <Setter TargetName="bordeElemento"
+                                        Property="BorderBrush"
+                                        Value="{DynamicResource ThemeAccent}"/>
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+        </Style>
+
+        <!-- CARACTERÍSTICAS INFORMATIVAS -->
+
+        <Style x:Key="Caracteristica" TargetType="CheckBox">
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="IsHitTestVisible" Value="False"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid Margin="30,25,30,20">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- TÍTULO PRINCIPAL -->
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,25">
+
+            <TextBlock Text="{DynamicResource LocAlojTitulo}"
+                       FontSize="{DynamicResource FontSize30}"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource ThemeTextPrimary}"/>
+
+            <TextBlock
+                Text="{DynamicResource LocAlojSubtitulo}"
+                FontSize="{DynamicResource FontSize16}"
+                Foreground="{DynamicResource ThemeTextSecondary}"
+                TextWrapping="Wrap"
+                Margin="0,10,0,0"/>
+
+        </StackPanel>
+
+        <!-- SELECTOR DE PARCELAS Y BUNGALOWS -->
+
+        <Grid Grid.Row="1" Margin="0,0,0,20">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="btnParcelas"
+                    Grid.Column="0"
+                    Content="{DynamicResource LocDispParcelas}"
+                    Style="{StaticResource EstiloBotonSeccion}"
+                    Background="{DynamicResource ThemeAccent}"
+                    Foreground="{DynamicResource ThemeAccentFg}"
+                    ToolTip="{DynamicResource LocTipAlojVerParcelas}"
+                    Margin="0,0,8,0"
+                    Click="btnParcelas_Click"/>
+
+            <Button x:Name="btnBungalows"
+                    Grid.Column="1"
+                    Content="{DynamicResource LocDispBungalows}"
+                    Style="{StaticResource EstiloBotonSeccion}"
+                    Background="{DynamicResource ThemeSurface}"
+                    Foreground="{DynamicResource ThemeAccent}"
+                    ToolTip="{DynamicResource LocTipAlojVerBungalows}"
+                    Margin="8,0,0,0"
+                    Click="btnBungalows_Click"/>
+
+        </Grid>
+
+        <!-- ================================== -->
+        <!-- SECCIÓN DE PARCELAS                -->
+        <!-- ================================== -->
+
+        <Grid x:Name="seccionParcelas"
+              Grid.Row="2"
+              Visibility="Visible">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- FILTRO DE PARCELAS -->
+
+            <Border Grid.Row="0"
+                    Style="{StaticResource EstiloTarjeta}"
+                    Margin="0,0,0,18">
+
+                <Grid>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+
+                        <TextBlock Text="{DynamicResource LocAlojTipoParcela}"
+                                   Foreground="{DynamicResource ThemeTextPrimary}"
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,5"/>
+
+                        <ComboBox x:Name="cmbTipoParcela"
+                                  Width="220"
+                                  MinHeight="35"
+                                  ToolTip="{DynamicResource LocTipAlojFiltroTipo}"
+                                  SelectionChanged="cmbTipoParcela_SelectionChanged">
+
+                            <ComboBoxItem Content="{DynamicResource LocComunTodos}" Tag="Todos"/>
+                            <ComboBoxItem Content="{DynamicResource LocDispCatPequenas}" Tag="Pequeñas"/>
+                            <ComboBoxItem Content="{DynamicResource LocDispCatMedianas}" Tag="Medianas"/>
+                            <ComboBoxItem Content="{DynamicResource LocDispCatDeluxe}" Tag="Deluxe"/>
+                            <ComboBoxItem Content="{DynamicResource LocDispCatAutocaravana}" Tag="Autocaravana"/>
+
+                        </ComboBox>
+
+                    </StackPanel>
+
+                    <TextBlock x:Name="txtNumeroParcelas"
+                               Grid.Column="1"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource ThemeTextSecondary}"
+                               FontSize="{DynamicResource FontSize14}"/>
+
+                </Grid>
+
+            </Border>
+
+            <!-- LISTADO Y DETALLES -->
+
+            <Grid Grid.Row="1">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="2.2*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- LISTADO DE PARCELAS -->
+
+                <Border Grid.Column="0"
+                        Style="{StaticResource EstiloTarjeta}"
+                        Margin="0,0,10,0">
+
+                    <Grid>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0"
+                                   Text="{DynamicResource LocAlojListadoParcelas}"
+                                   Style="{StaticResource EstiloTitulo}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,0,15"/>
+
+                        <Button x:Name="btnNuevaParcela"
+                                Grid.Row="1"
+                                Content="{DynamicResource LocAlojNuevaParcela}"
+                                Style="{StaticResource BotonVerde}"
+                                ToolTip="{DynamicResource LocAlojNuevaParcelaTip}"
+                                Margin="0,0,0,15"
+                                Click="btnNuevaParcela_Click"/>
+
+                        <ListBox x:Name="lstParcelas"
+                                 Grid.Row="2"
+                                 BorderThickness="0"
+                                 Background="Transparent"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 SelectionChanged="lstParcelas_SelectionChanged">
+
+                            <ListBox.ItemTemplate>
+
+                                <DataTemplate>
+
+                                    <StackPanel>
+
+                                        <TextBlock Text="{Binding Codigo}"
+                                                   FontSize="{DynamicResource FontSize16}"
+                                                   FontWeight="Bold"
+                                                   Foreground="{DynamicResource ThemeTextPrimary}"/>
+
+                                        <TextBlock Text="{Binding Resumen}"
+                                                   FontSize="{DynamicResource FontSize13}"
+                                                   Foreground="{DynamicResource ThemeTextSecondary}"
+                                                   Margin="0,5,0,0"
+                                                   TextWrapping="Wrap"/>
+
+                                        <TextBlock Text="{Binding ZonaVisible}"
+                                                   FontSize="{DynamicResource FontSize12}"
+                                                   Foreground="{DynamicResource ThemeTextSecondary}"
+                                                   Margin="0,5,0,0"/>
+
+                                    </StackPanel>
+
+                                </DataTemplate>
+
+                            </ListBox.ItemTemplate>
+
+                        </ListBox>
+
+                    </Grid>
+
+                </Border>
+
+                <!-- DETALLES DE LA PARCELA -->
+
+                <Grid Grid.Column="1" Margin="10,0,0,0">
+
+                    <!-- MENSAJE SIN SELECCIÓN -->
+
+                    <Border x:Name="panelSinParcela"
+                            Style="{StaticResource EstiloTarjeta}"
+                            Visibility="Visible">
+
+                        <TextBlock
+                            Text="{DynamicResource LocAlojSinParcelaSel}"
+                            Foreground="{DynamicResource ThemeTextSecondary}"
+                            FontSize="{DynamicResource FontSize16}"
+                            TextWrapping="Wrap"
+                            TextAlignment="Center"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center"/>
+
+                    </Border>
+
+                    <ScrollViewer x:Name="scrollDetallesParcela"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  Visibility="Collapsed">
+
+                        <StackPanel x:Name="panelDetalles">
+
+                            <!-- INFORMACIÓN Y TARIFAS -->
+
+                            <Border Style="{StaticResource EstiloTarjeta}"
+                                    Margin="0,0,0,15">
+
+                                <StackPanel>
+
+                                    <TextBlock
+                                        Text="{Binding TituloVisible}"
+                                        Style="{StaticResource EstiloTitulo}"
+                                        FontSize="{DynamicResource FontSize23}"/>
+
+                                    <TextBlock Text="{Binding Resumen}"
+                                               Foreground="{DynamicResource ThemeTextSecondary}"
+                                               Margin="0,8,0,5"
+                                               TextWrapping="Wrap"/>
+
+                                    <TextBlock Text="{Binding ZonaVisible}"
+                                               Foreground="{DynamicResource ThemeTextSecondary}"
+                                               Margin="0,0,0,15"/>
+
+                                    <!-- ACCIONES SOBRE LA PARCELA -->
+
+                                    <WrapPanel Margin="0,0,0,15">
+
+                                        <Button x:Name="btnEditarParcela"
+                                                Content="{DynamicResource LocAlojEditarParcela}"
+                                                Style="{StaticResource BotonSecundario}"
+                                                ToolTip="{DynamicResource LocAlojEditarParcelaTip}"
+                                                Margin="0,0,10,5"
+                                                IsEnabled="False"
+                                                Click="btnEditarParcela_Click"/>
+
+                                        <Button x:Name="btnEliminarParcela"
+                                                Content="{DynamicResource LocAlojEliminarParcela}"
+                                                Style="{StaticResource BotonEliminar}"
+                                                ToolTip="{DynamicResource LocAlojEliminarParcelaTip}"
+                                                Margin="0,0,0,5"
+                                                IsEnabled="False"
+                                                Click="btnEliminarParcela_Click"/>
+
+                                    </WrapPanel>
+
+                                    <Separator Margin="0,0,0,15"/>
+
+                                    <TextBlock Text="{DynamicResource LocAlojTarifasNoche}"
+                                               Style="{StaticResource EstiloTitulo}"
+                                               Margin="0,0,0,15"/>
+
+                                    <Grid>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" MinHeight="35"/>
+                                            <RowDefinition Height="Auto" MinHeight="35"/>
+                                            <RowDefinition Height="Auto" MinHeight="35"/>
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="0"
+                                                   Text="{DynamicResource LocAlojTempBaja}"/>
+
+                                        <TextBlock Grid.Row="0"
+                                                   Grid.Column="1"
+                                                   FontWeight="Bold"
+                                                   Text="{Binding PrecioBaja, StringFormat={}{0:N2} €}"/>
+
+                                        <TextBlock Grid.Row="1"
+                                                   Text="{DynamicResource LocAlojTempMedia}"/>
+
+                                        <TextBlock Grid.Row="1"
+                                                   Grid.Column="1"
+                                                   FontWeight="Bold"
+                                                   Text="{Binding PrecioMedia, StringFormat={}{0:N2} €}"/>
+
+                                        <TextBlock Grid.Row="2"
+                                                   Text="{DynamicResource LocAlojTempAlta}"/>
+
+                                        <TextBlock Grid.Row="2"
+                                                   Grid.Column="1"
+                                                   FontWeight="Bold"
+                                                   Text="{Binding PrecioAlta, StringFormat={}{0:N2} €}"/>
+
+                                    </Grid>
+
+                                </StackPanel>
+
+                            </Border>
+
+                            <!-- UBICACIÓN Y CARACTERÍSTICAS -->
+
+                            <Grid>
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- UBICACIÓN -->
+
+                                <Border Grid.Column="0"
+                                        Style="{StaticResource EstiloTarjeta}"
+                                        Margin="0,0,8,0">
+
+                                    <StackPanel>
+
+                                        <TextBlock
+                                            Text="{DynamicResource LocAlojUbicacionDist}"
+                                            Style="{StaticResource EstiloTitulo}"
+                                            TextWrapping="Wrap"
+                                            Margin="0,0,0,15"/>
+
+                                        <TextBlock Text="{DynamicResource LocAlojZona}"
+                                                   FontWeight="Bold"/>
+
+                                        <TextBlock Text="{Binding ZonaVisible}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,4,0,15"/>
+
+                                        <TextBlock Text="{DynamicResource LocAlojAseos}"
+                                                   FontWeight="Bold"/>
+
+                                        <TextBlock Text="{Binding DistanciaAseosVisible}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,4,0,15"/>
+
+                                        <TextBlock Text="{DynamicResource LocAlojPiscina}"
+                                                   FontWeight="Bold"/>
+
+                                        <TextBlock Text="{Binding DistanciaPiscinaVisible}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,4,0,15"/>
+
+                                        <TextBlock Text="{DynamicResource LocAlojBar}"
+                                                   FontWeight="Bold"/>
+
+                                        <TextBlock Text="{Binding DistanciaBarVisible}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,4,0,15"/>
+
+                                        <TextBlock Text="{DynamicResource LocAlojEntrada}"
+                                                   FontWeight="Bold"/>
+
+                                        <TextBlock Text="{Binding DistanciaEntradaVisible}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,4,0,0"/>
+
+                                    </StackPanel>
+
+                                </Border>
+
+                                <!-- CARACTERÍSTICAS -->
+
+                                <Border Grid.Column="1"
+                                        Style="{StaticResource EstiloTarjeta}"
+                                        Margin="8,0,0,0">
+
+                                    <StackPanel>
+
+                                        <TextBlock Text="{DynamicResource LocAlojCaracteristicas}"
+                                                   Style="{StaticResource EstiloTitulo}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,0,0,15"/>
+
+                                        <CheckBox Content="{DynamicResource LocAlojTomaAgua}"
+                                                  Style="{StaticResource Caracteristica}"
+                                                  IsChecked="{Binding TieneAgua, Mode=OneWay}"/>
+
+                                        <CheckBox Content="{DynamicResource LocAlojLuz}"
+                                                  Style="{StaticResource Caracteristica}"
+                                                  IsChecked="{Binding TieneLuz, Mode=OneWay}"/>
+
+                                        <CheckBox Content="{DynamicResource LocAlojDesague}"
+                                                  Style="{StaticResource Caracteristica}"
+                                                  IsChecked="{Binding TieneDesague, Mode=OneWay}"/>
+
+                                        <CheckBox Content="{DynamicResource LocAlojSetos}"
+                                                  Style="{StaticResource Caracteristica}"
+                                                  IsChecked="{Binding TieneSetos, Mode=OneWay}"/>
+
+                                        <CheckBox Content="{DynamicResource LocAlojSombra}"
+                                                  Style="{StaticResource Caracteristica}"
+                                                  IsChecked="{Binding TieneSombra, Mode=OneWay}"/>
+
+                                    </StackPanel>
+
+                                </Border>
+
+                            </Grid>
+
+                        </StackPanel>
+
+                    </ScrollViewer>
+
+                </Grid>
+
+            </Grid>
+
+        </Grid>
+
+        <!-- ================================== -->
+        <!-- SECCIÓN DE BUNGALOWS               -->
+        <!-- ================================== -->
+
+        <Grid x:Name="seccionBungalows"
+              Grid.Row="2"
+              Visibility="Collapsed">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="2.2*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- LISTADO DE BUNGALOWS -->
+
+            <Border Grid.Column="0"
+                    Style="{StaticResource EstiloTarjeta}"
+                    Margin="0,0,10,0">
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                               Text="{DynamicResource LocAlojListadoBungalows}"
+                               Style="{StaticResource EstiloTitulo}"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,15"/>
+
+                    <Button x:Name="btnNuevoBungalow"
+                            Grid.Row="1"
+                            Content="{DynamicResource LocAlojNuevoBungalow}"
+                            Style="{StaticResource BotonVerde}"
+                            ToolTip="{DynamicResource LocAlojNuevoBungalowTip}"
+                            Margin="0,0,0,15"
+                            Click="btnNuevoBungalow_Click"/>
+
+                    <ListBox x:Name="lstBungalows"
+                             Grid.Row="2"
+                             BorderThickness="0"
+                             Background="Transparent"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             SelectionChanged="lstBungalows_SelectionChanged">
+
+                        <ListBox.ItemTemplate>
+
+                            <DataTemplate>
+
+                                <StackPanel>
+
+                                    <TextBlock Text="{Binding Codigo}"
+                                               FontSize="{DynamicResource FontSize16}"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource ThemeTextPrimary}"/>
+
+                                    <TextBlock Text="{Binding NombreVisible}"
+                                               FontSize="{DynamicResource FontSize14}"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource ThemeTextPrimary}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,5,0,0"/>
+
+                                    <TextBlock Text="{Binding Resumen}"
+                                               FontSize="{DynamicResource FontSize13}"
+                                               Foreground="{DynamicResource ThemeTextSecondary}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,5,0,0"/>
+
+                                </StackPanel>
+
+                            </DataTemplate>
+
+                        </ListBox.ItemTemplate>
+
+                    </ListBox>
+
+                    <TextBlock x:Name="txtNumeroBungalows"
+                               Grid.Row="3"
+                               Foreground="{DynamicResource ThemeTextSecondary}"
+                               FontSize="{DynamicResource FontSize14}"
+                               Margin="0,15,0,0"/>
+
+                </Grid>
+
+            </Border>
+
+            <!-- DETALLES DEL BUNGALOW -->
+
+            <Grid Grid.Column="1" Margin="10,0,0,0">
+
+                <!-- MENSAJE SIN SELECCIÓN -->
+
+                <Border x:Name="panelSinBungalow"
+                        Style="{StaticResource EstiloTarjeta}"
+                        Visibility="Visible">
+
+                    <TextBlock
+                        Text="{DynamicResource LocAlojSinBungalowSel}"
+                        Foreground="{DynamicResource ThemeTextSecondary}"
+                        FontSize="{DynamicResource FontSize16}"
+                        TextWrapping="Wrap"
+                        TextAlignment="Center"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"/>
+
+                </Border>
+
+                <ScrollViewer x:Name="scrollDetallesBungalow"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              Visibility="Collapsed">
+
+                    <StackPanel x:Name="panelDetallesBungalow">
+
+                        <!-- INFORMACIÓN GENERAL -->
+
+                        <Border Style="{StaticResource EstiloTarjeta}"
+                                Margin="0,0,0,15">
+
+                            <StackPanel>
+
+                                <TextBlock Text="{Binding NombreVisible}"
+                                           Style="{StaticResource EstiloTitulo}"
+                                           FontSize="{DynamicResource FontSize23}"
+                                           TextWrapping="Wrap"/>
+
+                                <TextBlock Text="{Binding Codigo}"
+                                           Foreground="{DynamicResource ThemeTextSecondary}"
+                                           Margin="0,5,0,15"/>
+
+                                <!-- ACCIONES SOBRE EL BUNGALOW -->
+
+                                <WrapPanel Margin="0,0,0,15">
+
+                                    <Button x:Name="btnEditarBungalow"
+                                            Content="{DynamicResource LocAlojEditarBungalow}"
+                                            Style="{StaticResource BotonSecundario}"
+                                            ToolTip="{DynamicResource LocAlojEditarBungalowTip}"
+                                            Margin="0,0,10,5"
+                                            IsEnabled="False"
+                                            Click="btnEditarBungalow_Click"/>
+
+                                    <Button x:Name="btnEliminarBungalow"
+                                            Content="{DynamicResource LocAlojEliminarBungalow}"
+                                            Style="{StaticResource BotonEliminar}"
+                                            ToolTip="{DynamicResource LocAlojEliminarBungalowTip}"
+                                            Margin="0,0,0,5"
+                                            IsEnabled="False"
+                                            Click="btnEliminarBungalow_Click"/>
+
+                                </WrapPanel>
+
+                                <TextBlock Text="{Binding DescripcionVisible}"
+                                           TextWrapping="Wrap"
+                                           Foreground="{DynamicResource ThemeTextSecondary}"
+                                           Margin="0,0,0,18"/>
+
+                                <Separator Margin="0,0,0,18"/>
+
+                                <!-- DATOS DEL BUNGALOW -->
+
+                                <Grid>
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="65"/>
+                                        <RowDefinition Height="65"/>
+                                    </Grid.RowDefinitions>
+
+                                    <StackPanel Grid.Row="0"
+                                                Grid.Column="0">
+
+                                        <TextBlock Text="{DynamicResource LocAlojSuperficie}"
+                                                   Foreground="{DynamicResource ThemeTextSecondary}"/>
+
+                                        <TextBlock
+                                            Text="{Binding Tamano, StringFormat={}{0} m²}"
+                                            FontSize="{DynamicResource FontSize17}"
+                                            FontWeight="Bold"
+                                            Foreground="{DynamicResource ThemeTextPrimary}"/>
+
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Row="0"
+                                                Grid.Column="1">
+
+                                        <TextBlock Text="{DynamicResource LocAlojCapacidadMax}"
+                                                   Foreground="{DynamicResource ThemeTextSecondary}"
+                                                   TextWrapping="Wrap"/>
+
+                                        <TextBlock
+                                            Text="{Binding CapacidadVisible}"
+                                            FontSize="{DynamicResource FontSize17}"
+                                            FontWeight="Bold"
+                                            Foreground="{DynamicResource ThemeTextPrimary}"/>
+
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Row="1"
+                                                Grid.Column="0">
+
+                                        <TextBlock Text="{DynamicResource LocAlojPrecioNoche}"
+                                                   Foreground="{DynamicResource ThemeTextSecondary}"/>
+
+                                        <TextBlock
+                                            Text="{Binding PrecioNoche, StringFormat={}{0:N2} €}"
+                                            FontSize="{DynamicResource FontSize17}"
+                                            FontWeight="Bold"
+                                            Foreground="{DynamicResource ThemeTextPrimary}"/>
+
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Row="1"
+                                                Grid.Column="1">
+
+                                        <TextBlock Text="{DynamicResource LocAlojEstanciaMin}"
+                                                   Foreground="{DynamicResource ThemeTextSecondary}"/>
+
+                                        <TextBlock
+                                            Text="{Binding TextoEstanciaMinima}"
+                                            FontSize="{DynamicResource FontSize16}"
+                                            FontWeight="Bold"
+                                            Foreground="{DynamicResource ThemeTextPrimary}"
+                                            TextWrapping="Wrap"/>
+
+                                    </StackPanel>
+
+                                </Grid>
+
+                            </StackPanel>
+
+                        </Border>
+
+                        <!-- EQUIPAMIENTO -->
+
+                        <Border Style="{StaticResource EstiloTarjeta}"
+                                Margin="0,0,0,15">
+
+                            <StackPanel>
+
+                                <TextBlock Text="{DynamicResource LocAlojEquipamiento}"
+                                           Style="{StaticResource EstiloTitulo}"
+                                           Margin="0,0,0,15"/>
+
+                                <Grid>
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+
+                                        <CheckBox Content="{DynamicResource LocAlojRopaCama}"
+                                                  Style="{StaticResource Caracteristica}"
+                                                  IsChecked="{Binding TieneRopaCama, Mode=OneWay}"/>
+
+                                        <CheckBox Content="{DynamicResource LocAlojToallas}"
+                                                  Style="{StaticResource Caracteristica}"
+                                                  IsChecked="{Binding TieneToallas, Mode=OneWay}"/>
+
+                                        <CheckBox Content="{DynamicResource LocAlojMenaje}"
+                                                  Style="{StaticResource Caracteristica}"
+                                                  IsChecked="{Binding TieneMenaje, Mode=OneWay}"/>
+
+                                        <CheckBox Content="{DynamicResource LocAlojMicroondas}"
+                                                  Style="{StaticResource Caracteristica}"
+                                                  IsChecked="{Binding TieneMicroondas, Mode=OneWay}"/>
+
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1">
+
+                                        <CheckBox Content="{DynamicResource LocAlojAireAcond}"
+                                                  Style="{StaticResource Caracteristica}"
+                                                  IsChecked="{Binding TieneAireAcondicionado, Mode=OneWay}"/>
+
+                                        <CheckBox Content="{DynamicResource LocAlojWifi}"
+                                                  Style="{StaticResource Caracteristica}"
+                                                  IsChecked="{Binding TieneWifi, Mode=OneWay}"/>
+
+                                        <CheckBox Content="{DynamicResource LocAlojTerraza}"
+                                                  Style="{StaticResource Caracteristica}"
+                                                  IsChecked="{Binding TieneTerraza, Mode=OneWay}"/>
+
+                                    </StackPanel>
+
+                                </Grid>
+
+                            </StackPanel>
+
+                        </Border>
+
+                        <!-- GALERÍA DE FOTOGRAFÍAS -->
+
+                        <Border Style="{StaticResource EstiloTarjeta}"
+                                Margin="0,0,0,15">
+
+                            <StackPanel>
+
+                                <!-- TÍTULO Y CONTADOR -->
+
+                                <Grid Margin="0,0,0,15">
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="{DynamicResource LocAlojGaleria}"
+                                               Style="{StaticResource EstiloTitulo}"/>
+
+                                    <TextBlock x:Name="txtContadorFotos"
+                                               Grid.Column="1"
+                                               Text="1 de 3"
+                                               FontSize="{DynamicResource FontSize14}"
+                                               Foreground="{DynamicResource ThemeTextSecondary}"
+                                               VerticalAlignment="Center"/>
+
+                                </Grid>
+
+                                <!-- IMAGEN PRINCIPAL Y FLECHAS -->
+
+                                <Grid>
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="45"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="45"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- FLECHA ANTERIOR -->
+
+                                    <Button x:Name="btnFotoAnterior"
+                                            Grid.Column="0"
+                                            Width="36"
+                                            Height="36"
+                                            VerticalAlignment="Center"
+                                            Background="{DynamicResource ThemeSurfaceAlt}"
+                                            Foreground="{DynamicResource ThemeAccent}"
+                                            BorderThickness="0"
+                                            Cursor="Hand"
+                                            ToolTip="{DynamicResource LocAlojFotoAnterior}"
+                                            AutomationProperties.Name="{DynamicResource LocAlojFotoAnterior}"
+                                            Click="btnFotoAnterior_Click">
+
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+
+                                                <Border x:Name="FondoFlecha"
+                                                        Background="{TemplateBinding Background}"
+                                                        CornerRadius="18">
+
+                                                    <ContentPresenter
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"/>
+
+                                                </Border>
+
+                                                <ControlTemplate.Triggers>
+
+                                                    <Trigger Property="IsMouseOver"
+                                                             Value="True">
+                                                        <Setter TargetName="FondoFlecha"
+                                                                Property="Background"
+                                                                Value="{DynamicResource ThemeListSelectedBg}"/>
+                                                    </Trigger>
+
+                                                    <Trigger Property="IsEnabled"
+                                                             Value="False">
+                                                        <Setter Property="Opacity"
+                                                                Value="0.4"/>
+                                                    </Trigger>
+
+                                                    <Trigger Property="IsKeyboardFocused"
+                                                             Value="True">
+                                                        <Setter TargetName="FondoFlecha"
+                                                                Property="BorderBrush"
+                                                                Value="{DynamicResource ThemeAccent}"/>
+                                                        <Setter TargetName="FondoFlecha"
+                                                                Property="BorderThickness"
+                                                                Value="2"/>
+                                                    </Trigger>
+
+                                                </ControlTemplate.Triggers>
+
+                                            </ControlTemplate>
+                                        </Button.Template>
+
+                                        <TextBlock Text="&#xE76B;"
+                                                   FontFamily="Segoe MDL2 Assets"
+                                                   FontSize="20"/>
+
+                                    </Button>
+
+                                    <!-- FOTOGRAFÍA PRINCIPAL -->
+
+                                    <Border Grid.Column="1"
+                                            Background="{DynamicResource ThemeAppBg}"
+                                            CornerRadius="8"
+                                            Padding="5">
+
+                                        <Grid Height="340">
+
+                                            <Button x:Name="btnAmpliarFoto"
+                                                    Background="Transparent"
+                                                    BorderThickness="0"
+                                                    Padding="0"
+                                                    Cursor="Hand"
+                                                    ToolTip="{DynamicResource LocAlojAmpliarFoto}"
+                                                    AutomationProperties.Name="{DynamicResource LocAlojAmpliarFoto}"
+                                                    Click="btnAmpliarFoto_Click">
+
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="Transparent">
+                                                            <ContentPresenter
+                                                                HorizontalAlignment="Stretch"
+                                                                VerticalAlignment="Stretch"/>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+
+                                                <Image x:Name="imgBungalow"
+                                                       Stretch="Uniform"
+                                                       HorizontalAlignment="Stretch"
+                                                       VerticalAlignment="Stretch"/>
+
+                                            </Button>
+
+                                            <!-- MENSAJE SI NO HAY FOTOGRAFÍAS -->
+
+                                            <TextBlock x:Name="txtSinFotos"
+                                                       Text="{DynamicResource LocAlojSinFotos}"
+                                                       FontSize="{DynamicResource FontSize15}"
+                                                       Foreground="{DynamicResource ThemeTextSecondary}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"
+                                                       TextWrapping="Wrap"
+                                                       Visibility="Collapsed"
+                                                       IsHitTestVisible="False"/>
+
+                                        </Grid>
+
+                                    </Border>
+
+                                    <!-- FLECHA SIGUIENTE -->
+
+                                    <Button x:Name="btnFotoSiguiente"
+                                            Grid.Column="2"
+                                            Width="36"
+                                            Height="36"
+                                            VerticalAlignment="Center"
+                                            Background="{DynamicResource ThemeSurfaceAlt}"
+                                            Foreground="{DynamicResource ThemeAccent}"
+                                            BorderThickness="0"
+                                            Cursor="Hand"
+                                            ToolTip="{DynamicResource LocAlojFotoSiguiente}"
+                                            AutomationProperties.Name="{DynamicResource LocAlojFotoSiguiente}"
+                                            Click="btnFotoSiguiente_Click"
+                                            Template="{Binding ElementName=btnFotoAnterior,
+                                                               Path=Template}">
+
+                                        <TextBlock Text="&#xE76C;"
+                                                   FontFamily="Segoe MDL2 Assets"
+                                                   FontSize="20"/>
+
+                                    </Button>
+
+                                </Grid>
+
+                                <!-- NOMBRE DE LA FOTOGRAFÍA -->
+
+                                <TextBlock x:Name="txtNombreFoto"
+                                           Text="Exterior"
+                                           FontSize="{DynamicResource FontSize15}"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource ThemeTextPrimary}"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,12,0,15"/>
+
+                                <!-- MINIATURAS -->
+
+                                <WrapPanel x:Name="panelMiniaturas"
+                                            HorizontalAlignment="Center"
+                                            Margin="0,0,0,10"/>
+
+                                <!-- INFORMACIÓN PARA AMPLIAR -->
+
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Center"
+                                            Margin="0,5,0,0">
+
+                                    <TextBlock Text="&#xE740;"
+                                               FontFamily="Segoe MDL2 Assets"
+                                               FontSize="14"
+                                               Foreground="{DynamicResource ThemeTextSecondary}"
+                                               VerticalAlignment="Center"
+                                               Margin="0,0,8,0"/>
+
+                                    <TextBlock Text="{DynamicResource LocAlojPulsaAmpliar}"
+                                               FontSize="{DynamicResource FontSize13}"
+                                               Foreground="{DynamicResource ThemeTextSecondary}"
+                                               VerticalAlignment="Center"/>
+
+                                </StackPanel>
+
+                            </StackPanel>
+
+                        </Border>
+
+                    </StackPanel>
+
+                </ScrollViewer>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>
+

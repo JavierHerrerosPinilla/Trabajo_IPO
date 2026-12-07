@@ -1,0 +1,544 @@
+<UserControl x:Class="Eventos.control_guias"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource ThemeAppBg}"
+             FontFamily="{DynamicResource ThemeFontFamily}"
+             FontSize="{DynamicResource FontSizeBase}">
+
+    <UserControl.Resources>
+
+        <Style x:Key="BotonVerde" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentFg}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="MinHeight" Value="38"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="BotonSecundario"
+               TargetType="Button"
+               BasedOn="{StaticResource BotonVerde}">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurface}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="BotonEliminar"
+               TargetType="Button"
+               BasedOn="{StaticResource BotonSecundario}">
+            <Setter Property="Foreground" Value="{DynamicResource ThemeDanger}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeDanger}"/>
+        </Style>
+
+        <Style x:Key="EtiquetaDato" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+            <Setter Property="FontSize" Value="{DynamicResource FontSize14}"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <Style x:Key="ValorDato" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSize14}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextSecondary}"/>
+        </Style>
+
+        <Style x:Key="TituloSeccion" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSize19}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+
+        <Style x:Key="Tarjeta" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurface}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid Margin="30,25">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- CABECERA -->
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+
+            <TextBlock Text="{DynamicResource LocGuiasTitulo}"
+                       FontSize="{DynamicResource FontSize30}"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource ThemeTextPrimary}"/>
+
+            <TextBlock
+                Text="{DynamicResource LocGuiasSubtitulo}"
+                FontSize="{DynamicResource FontSize16}"
+                Foreground="{DynamicResource ThemeTextSecondary}"
+                TextWrapping="Wrap"
+                Margin="0,10,0,0"/>
+
+        </StackPanel>
+
+        <!-- FILTROS -->
+
+        <Border Grid.Row="1"
+                Style="{StaticResource Tarjeta}"
+                Margin="0,0,0,20">
+
+            <WrapPanel>
+
+                <StackPanel Margin="0,0,20,8">
+
+                    <TextBlock Text="{DynamicResource LocGuiasFuncion}"
+                               Style="{StaticResource EtiquetaDato}"/>
+
+                    <ComboBox x:Name="cmbFuncion"
+                              Width="160"
+                              MinHeight="34"
+                              ToolTip="{DynamicResource LocTipGuiasFiltroFuncion}"
+                              SelectionChanged="Filtro_Changed">
+
+                        <ComboBoxItem Content="{DynamicResource LocComunTodos}" Tag="Todos"/>
+                        <ComboBoxItem Content="{DynamicResource LocGuiasGuia}" Tag="Guía"/>
+                        <ComboBoxItem Content="{DynamicResource LocGuiasMonitor}" Tag="Monitor"/>
+
+                    </ComboBox>
+
+                </StackPanel>
+
+                <StackPanel Margin="0,0,20,8">
+
+                    <TextBlock Text="{DynamicResource LocGuiasIdioma}"
+                               Style="{StaticResource EtiquetaDato}"/>
+
+                    <ComboBox x:Name="cmbIdioma"
+                              Width="160"
+                              MinHeight="34"
+                              ToolTip="{DynamicResource LocTipGuiasFiltroIdioma}"
+                              SelectionChanged="Filtro_Changed">
+
+                        <ComboBoxItem Content="{DynamicResource LocComunTodos}" Tag="Todos"/>
+                        <ComboBoxItem Content="{DynamicResource LocGuiasIdiomaEs}" Tag="Español"/>
+                        <ComboBoxItem Content="{DynamicResource LocGuiasIdiomaEn}" Tag="Inglés"/>
+                        <ComboBoxItem Content="{DynamicResource LocGuiasIdiomaFr}" Tag="Francés"/>
+                        <ComboBoxItem Content="{DynamicResource LocGuiasIdiomaDe}" Tag="Alemán"/>
+                        <ComboBoxItem Content="{DynamicResource LocGuiasIdiomaIt}" Tag="Italiano"/>
+                        <ComboBoxItem Content="{DynamicResource LocGuiasIdiomaPt}" Tag="Portugués"/>
+
+                    </ComboBox>
+
+                </StackPanel>
+
+                <StackPanel Margin="0,0,20,8">
+
+                    <TextBlock Text="{DynamicResource LocGuiasDisponibilidad}"
+                               Style="{StaticResource EtiquetaDato}"/>
+
+                    <ComboBox x:Name="cmbDisponibilidad"
+                              Width="210"
+                              MinHeight="34"
+                              ToolTip="{DynamicResource LocTipGuiasFiltroDisp}"
+                              SelectionChanged="Filtro_Changed">
+
+                        <ComboBoxItem Content="{DynamicResource LocComunTodos}" Tag="Todos"/>
+                        <ComboBoxItem Content="{DynamicResource LocGuiasDisponible}" Tag="Disponible"/>
+                        <ComboBoxItem Content="{DynamicResource LocGuiasDispParcial}" Tag="Disponibilidad parcial"/>
+                        <ComboBoxItem Content="{DynamicResource LocGuiasNoDisponible}" Tag="No disponible"/>
+
+                    </ComboBox>
+
+                </StackPanel>
+
+                <Button Content="{DynamicResource LocComunLimpiarFiltros}"
+                        Style="{StaticResource BotonSecundario}"
+                        ToolTip="{DynamicResource LocTipLimpiarFiltros}"
+                        VerticalAlignment="Bottom"
+                        Margin="0,0,0,8"
+                        Click="btnLimpiarFiltros_Click"/>
+
+            </WrapPanel>
+
+        </Border>
+
+        <!-- LISTADO Y DETALLES -->
+
+        <Grid Grid.Row="2">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="1.5*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- LISTADO DE EMPLEADOS -->
+
+            <Border Grid.Column="0"
+                    Style="{StaticResource Tarjeta}">
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                               Text="{DynamicResource LocGuiasListado}"
+                               Style="{StaticResource TituloSeccion}"/>
+
+                    <!-- BOTÓN NUEVO EMPLEADO -->
+
+                    <Button x:Name="btnNuevoEmpleado"
+                            Grid.Row="1"
+                            Content="{DynamicResource LocGuiasNuevo}"
+                            Style="{StaticResource BotonVerde}"
+                            ToolTip="{DynamicResource LocTipGuiasNuevo}"
+                            HorizontalAlignment="Stretch"
+                            Margin="0,0,0,15"
+                            Click="btnNuevoEmpleado_Click"/>
+
+                    <!-- LISTADO DE TARJETAS -->
+
+                    <ListBox x:Name="dgEmpleados"
+                             Grid.Row="2"
+                             Background="{DynamicResource ThemeSurface}"
+                             BorderThickness="0"
+                             SelectionMode="Single"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             SelectionChanged="dgEmpleados_SelectionChanged">
+
+                        <ListBox.ItemContainerStyle>
+
+                            <Style TargetType="ListBoxItem">
+
+                                <Setter Property="HorizontalContentAlignment"
+                                        Value="Stretch"/>
+
+                                <Setter Property="Padding"
+                                        Value="12"/>
+
+                                <Setter Property="Margin"
+                                        Value="0,0,0,6"/>
+
+                                <Setter Property="Background"
+                                        Value="{DynamicResource ThemeSurface}"/>
+
+                                <Setter Property="BorderBrush"
+                                        Value="{DynamicResource ThemeBorder}"/>
+
+                                <Setter Property="BorderThickness"
+                                        Value="1"/>
+
+                                <Setter Property="Cursor"
+                                        Value="Hand"/>
+
+                                <Setter Property="Template">
+
+                                    <Setter.Value>
+
+                                        <ControlTemplate TargetType="ListBoxItem">
+
+                                            <Border Background="{TemplateBinding Background}"
+                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                    Padding="{TemplateBinding Padding}"
+                                                    CornerRadius="7">
+
+                                                <ContentPresenter
+                                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+
+                                            </Border>
+
+                                        </ControlTemplate>
+
+                                    </Setter.Value>
+
+                                </Setter>
+
+                                <Style.Triggers>
+
+                                    <Trigger Property="IsMouseOver"
+                                             Value="True">
+
+                                        <Setter Property="Background"
+                                                Value="{DynamicResource ThemeSurfaceSoft}"/>
+
+                                    </Trigger>
+
+                                    <Trigger Property="IsSelected"
+                                             Value="True">
+
+                                        <Setter Property="Background"
+                                                Value="{DynamicResource ThemeListSelectedBg}"/>
+
+                                        <Setter Property="BorderBrush"
+                                                Value="{DynamicResource ThemeAccentSoft}"/>
+
+                                    </Trigger>
+
+                                    <Trigger Property="IsKeyboardFocused"
+                                             Value="True">
+
+                                        <Setter Property="BorderBrush"
+                                                Value="{DynamicResource ThemeAccent}"/>
+
+                                    </Trigger>
+
+                                </Style.Triggers>
+
+                            </Style>
+
+                        </ListBox.ItemContainerStyle>
+
+                        <ListBox.ItemTemplate>
+
+                            <DataTemplate>
+
+                                <StackPanel>
+
+                                    <TextBlock Text="{Binding NombreCompleto}"
+                                               FontSize="{DynamicResource FontSize16}"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource ThemeTextPrimary}"
+                                               TextWrapping="Wrap"/>
+
+                                    <TextBlock Foreground="{DynamicResource ThemeTextSecondary}"
+                                               FontSize="{DynamicResource FontSize13}"
+                                               Margin="0,5,0,0">
+
+                                        <Run Text="{Binding Codigo, Mode=OneWay}"/>
+                                        <Run Text=" · "/>
+                                        <Run Text="{Binding FuncionVisible, Mode=OneWay}"/>
+
+                                    </TextBlock>
+
+                                    <TextBlock Text="{Binding DisponibilidadVisible}"
+                                               Foreground="{DynamicResource ThemeTextSecondary}"
+                                               FontSize="{DynamicResource FontSize13}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,5,0,0"/>
+
+                                </StackPanel>
+
+                            </DataTemplate>
+
+                        </ListBox.ItemTemplate>
+
+                    </ListBox>
+
+                    <TextBlock x:Name="txtNumeroEmpleados"
+                               Grid.Row="3"
+                               Text="{DynamicResource LocGuiasCountCero}"
+                               Foreground="{DynamicResource ThemeTextSecondary}"
+                               Margin="0,12,0,0"/>
+
+                </Grid>
+
+            </Border>
+
+            <!-- FICHA DEL EMPLEADO -->
+
+            <Border Grid.Column="2"
+                    Style="{StaticResource Tarjeta}">
+
+                <Grid>
+
+                    <!-- MENSAJE SIN SELECCIÓN -->
+
+                    <TextBlock x:Name="txtSinSeleccion"
+                               Text="{DynamicResource LocGuiasSinSeleccion}"
+                               Foreground="{DynamicResource ThemeTextSecondary}"
+                               FontSize="{DynamicResource FontSize16}"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"/>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+
+                        <StackPanel x:Name="panelDetalles"
+                                    Visibility="Collapsed">
+
+                            <!-- INFORMACIÓN PRINCIPAL -->
+
+                            <Grid Margin="0,0,0,20">
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- FOTOGRAFÍA -->
+
+                                <Border Grid.Column="0"
+                                        Width="115"
+                                        Height="140"
+                                        Background="{DynamicResource ThemeSurfaceAlt}"
+                                        CornerRadius="8"
+                                        Margin="0,0,20,0">
+
+                                    <Grid>
+
+                                        <Image x:Name="imgEmpleado"
+                                               Stretch="UniformToFill"
+                                               Visibility="Collapsed"/>
+
+                                        <StackPanel x:Name="panelSinFoto"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center">
+
+                                            <TextBlock Text="&#xE77B;"
+                                                       FontFamily="Segoe MDL2 Assets"
+                                                       FontSize="45"
+                                                       Foreground="{DynamicResource ThemeTextSecondary}"
+                                                       HorizontalAlignment="Center"/>
+
+                                            <TextBlock Text="{DynamicResource LocComunSinFoto}"
+                                                       Foreground="{DynamicResource ThemeTextSecondary}"
+                                                       FontSize="{DynamicResource FontSize12}"
+                                                       Margin="0,10,0,0"/>
+
+                                        </StackPanel>
+
+                                    </Grid>
+
+                                </Border>
+
+                                <!-- NOMBRE Y FUNCIÓN -->
+
+                                <StackPanel Grid.Column="1"
+                                            VerticalAlignment="Center">
+
+                                    <TextBlock Text="{Binding NombreCompleto}"
+                                               FontSize="{DynamicResource FontSize24}"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource ThemeTextPrimary}"
+                                               TextWrapping="Wrap"/>
+
+                                    <TextBlock Text="{Binding Codigo}"
+                                               FontSize="{DynamicResource FontSize14}"
+                                               Foreground="{DynamicResource ThemeTextSecondary}"
+                                               Margin="0,8,0,0"/>
+
+                                    <TextBlock Text="{Binding FuncionVisible}"
+                                               FontSize="{DynamicResource FontSize16}"
+                                               Foreground="{DynamicResource ThemeTextSecondary}"
+                                               Margin="0,5,0,0"/>
+
+                                    <TextBlock x:Name="txtEstadoEmpleado"
+                                               Text="{Binding DisponibilidadVisible}"
+                                               FontSize="{DynamicResource FontSize14}"
+                                               FontWeight="SemiBold"
+                                               TextWrapping="Wrap"
+                                               Margin="0,8,0,0"/>
+
+                                </StackPanel>
+
+                            </Grid>
+
+                            <!-- BOTONES DEL EMPLEADO SELECCIONADO -->
+
+                            <WrapPanel Margin="0,0,0,15">
+
+                                <Button x:Name="btnEditarEmpleado"
+                                        Content="{DynamicResource LocGuiasEditar}"
+                                        Style="{StaticResource BotonSecundario}"
+                                        ToolTip="{DynamicResource LocTipGuiasEditar}"
+                                        Margin="0,0,10,5"
+                                        Click="btnEditarEmpleado_Click"/>
+
+                                <Button x:Name="btnBajaEmpleado"
+                                        Content="{DynamicResource LocGuiasEliminar}"
+                                        Style="{StaticResource BotonEliminar}"
+                                        ToolTip="{DynamicResource LocTipGuiasEliminar}"
+                                        Margin="0,0,0,5"
+                                        Click="btnBajaEmpleado_Click"/>
+
+                            </WrapPanel>
+
+                            <Separator Margin="0,0,0,18"/>
+
+                            <!-- DATOS DE CONTACTO -->
+
+                            <TextBlock Text="{DynamicResource LocGuiasDatosContacto}"
+                                       Style="{StaticResource TituloSeccion}"/>
+
+                            <TextBlock Text="{DynamicResource LocGuiasTelefono}"
+                                       Style="{StaticResource EtiquetaDato}"/>
+
+                            <TextBlock Text="{Binding Telefono}"
+                                       Style="{StaticResource ValorDato}"/>
+
+                            <TextBlock Text="{DynamicResource LocGuiasCorreo}"
+                                       Style="{StaticResource EtiquetaDato}"/>
+
+                            <TextBlock Text="{Binding Email}"
+                                       Style="{StaticResource ValorDato}"/>
+
+                            <Separator Margin="0,0,0,18"/>
+
+                            <!-- IDIOMAS Y FORMACIÓN -->
+
+                            <TextBlock Text="{DynamicResource LocGuiasIdiomasFormacion}"
+                                       Style="{StaticResource TituloSeccion}"/>
+
+                            <TextBlock Text="{DynamicResource LocGuiasIdiomas}"
+                                       Style="{StaticResource EtiquetaDato}"/>
+
+                            <TextBlock Text="{Binding IdiomasVisibles}"
+                                       Style="{StaticResource ValorDato}"/>
+
+                            <TextBlock Text="{DynamicResource LocGuiasFormacion}"
+                                       Style="{StaticResource EtiquetaDato}"/>
+
+                            <TextBlock Text="{Binding FormacionVisible}"
+                                       Style="{StaticResource ValorDato}"/>
+
+                            <Separator Margin="0,0,0,18"/>
+
+                            <!-- DISPONIBILIDAD -->
+
+                            <TextBlock Text="{DynamicResource LocGuiasDisponibilidad}"
+                                       Style="{StaticResource TituloSeccion}"/>
+
+                            <TextBlock Text="{DynamicResource LocGuiasEstado}"
+                                       Style="{StaticResource EtiquetaDato}"/>
+
+                            <TextBlock x:Name="txtEstadoDetalleEmpleado"
+                                       Text="{Binding DisponibilidadVisible}"
+                                       Style="{StaticResource ValorDato}"/>
+
+                            <TextBlock Text="{DynamicResource LocGuiasRestricciones}"
+                                       Style="{StaticResource EtiquetaDato}"/>
+
+                            <TextBlock Text="{Binding RestriccionesVisibles}"
+                                       Style="{StaticResource ValorDato}"/>
+
+                        </StackPanel>
+
+                    </ScrollViewer>
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

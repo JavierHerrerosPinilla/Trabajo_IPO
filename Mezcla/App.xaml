@@ -1,0 +1,285 @@
+<Application x:Class="Eventos.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Eventos"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <local:RecursosIdioma/>
+                <local:RecursosTamanoTexto/>
+                <local:RecursosFuente/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Pinceles dinámicos del tema activo (por defecto: Original) -->
+            <SolidColorBrush x:Key="ThemeAppBg" Color="#F5F1E8"/>
+            <SolidColorBrush x:Key="ThemeSurface" Color="#FFFFFF"/>
+            <SolidColorBrush x:Key="ThemeSurfaceAlt" Color="#E7EDE3"/>
+            <SolidColorBrush x:Key="ThemeSurfaceSoft" Color="#F0F5ED"/>
+            <SolidColorBrush x:Key="ThemeInputBg" Color="#FFFFFF"/>
+
+            <SolidColorBrush x:Key="ThemeHeaderBg" Color="#263D2A"/>
+            <SolidColorBrush x:Key="ThemeHeaderFg" Color="#FFFFFF"/>
+            <SolidColorBrush x:Key="ThemeHeaderSubFg" Color="#DCE8D5"/>
+
+            <SolidColorBrush x:Key="ThemeTextPrimary" Color="#263D2A"/>
+            <SolidColorBrush x:Key="ThemeTextSecondary" Color="#52634F"/>
+
+            <SolidColorBrush x:Key="ThemeAccent" Color="#386641"/>
+            <SolidColorBrush x:Key="ThemeAccentHover" Color="#2C5235"/>
+            <SolidColorBrush x:Key="ThemeAccentSoft" Color="#6B9B65"/>
+            <SolidColorBrush x:Key="ThemeAccentFg" Color="#FFFFFF"/>
+            <SolidColorBrush x:Key="ThemeMenuHover" Color="#D5E4D0"/>
+            <SolidColorBrush x:Key="ThemeListHoverBg" Color="#EDF3EA"/>
+            <SolidColorBrush x:Key="ThemeListSelectedBg" Color="#DCEAD7"/>
+
+            <SolidColorBrush x:Key="ThemeBorder" Color="#D7DFD2"/>
+            <SolidColorBrush x:Key="ThemeBorderStrong" Color="#C7D3C3"/>
+            <SolidColorBrush x:Key="ThemeInputBorder" Color="#B8C4B4"/>
+            <SolidColorBrush x:Key="ThemeDanger" Color="#A84444"/>
+            <SolidColorBrush x:Key="ThemeRequiredMark" Color="#D32F2F"/>
+            <SolidColorBrush x:Key="ThemeDangerSoft" Color="#FAEEEE"/>
+            <SolidColorBrush x:Key="ThemeSuccessSoft" Color="#E7EDE3"/>
+
+            <!-- Estados de disponibilidad -->
+            <SolidColorBrush x:Key="ThemeEstadoLibreBg" Color="#DCEEDD"/>
+            <SolidColorBrush x:Key="ThemeEstadoLibreFg" Color="#27623B"/>
+            <SolidColorBrush x:Key="ThemeEstadoReservadoBg" Color="#F6D3AB"/>
+            <SolidColorBrush x:Key="ThemeEstadoReservadoFg" Color="#85440E"/>
+            <SolidColorBrush x:Key="ThemeEstadoOcupadoBg" Color="#F3C5C5"/>
+            <SolidColorBrush x:Key="ThemeEstadoOcupadoFg" Color="#8B2828"/>
+            <SolidColorBrush x:Key="ThemeEstadoLimpiezaBg" Color="#D7E4F0"/>
+            <SolidColorBrush x:Key="ThemeEstadoLimpiezaFg" Color="#315A7C"/>
+            <SolidColorBrush x:Key="ThemeEstadoReparacionBg" Color="#E5D8EF"/>
+            <SolidColorBrush x:Key="ThemeEstadoReparacionFg" Color="#68448C"/>
+
+            <!-- Estados de guías -->
+            <SolidColorBrush x:Key="ThemeGuiaDisponible" Color="#386641"/>
+            <SolidColorBrush x:Key="ThemeGuiaParcial" Color="#AA5F14"/>
+            <SolidColorBrush x:Key="ThemeGuiaNoDisponible" Color="#AA2D2D"/>
+
+            <!-- Estilos globales para adaptar controles nativos a Oscuro, Alto contraste y Daltonismo -->
+            <Style TargetType="TextBox">
+                <Setter Property="FontFamily" Value="{DynamicResource ThemeFontFamily}"/>
+                <Setter Property="Background" Value="{DynamicResource ThemeInputBg}"/>
+                <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource ThemeInputBorder}"/>
+                <Setter Property="CaretBrush" Value="{DynamicResource ThemeTextPrimary}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+            </Style>
+
+            <Style TargetType="PasswordBox">
+                <Setter Property="FontFamily" Value="{DynamicResource ThemeFontFamily}"/>
+                <Setter Property="Background" Value="{DynamicResource ThemeInputBg}"/>
+                <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource ThemeInputBorder}"/>
+                <Setter Property="CaretBrush" Value="{DynamicResource ThemeTextPrimary}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+            </Style>
+
+            <Style TargetType="DatePicker">
+                <Setter Property="FontFamily" Value="{DynamicResource ThemeFontFamily}"/>
+                <Setter Property="Background" Value="{DynamicResource ThemeInputBg}"/>
+                <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource ThemeInputBorder}"/>
+            </Style>
+
+            <Style TargetType="DatePickerTextBox">
+                <Setter Property="FontFamily" Value="{DynamicResource ThemeFontFamily}"/>
+                <Setter Property="Background" Value="{DynamicResource ThemeInputBg}"/>
+                <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+                <Setter Property="CaretBrush" Value="{DynamicResource ThemeTextPrimary}"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Padding" Value="2"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="DatePickerTextBox">
+                            <Grid Background="{TemplateBinding Background}">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="WatermarkStates">
+                                        <VisualStateGroup.Transitions>
+                                            <VisualTransition GeneratedDuration="0"/>
+                                        </VisualStateGroup.Transitions>
+                                        <VisualState x:Name="Unwatermarked"/>
+                                        <VisualState x:Name="Watermarked">
+                                            <Storyboard>
+                                                <DoubleAnimation Duration="0" To="0.75"
+                                                                 Storyboard.TargetProperty="Opacity"
+                                                                 Storyboard.TargetName="PART_Watermark"/>
+                                            </Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <ScrollViewer x:Name="PART_ContentHost"
+                                              Margin="2,0"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                <ContentControl x:Name="PART_Watermark"
+                                                Opacity="0"
+                                                Focusable="False"
+                                                IsHitTestVisible="False"
+                                                Foreground="{DynamicResource ThemeTextSecondary}"
+                                                Padding="4,0"
+                                                VerticalAlignment="Center"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="CheckBox">
+                <Setter Property="FontFamily" Value="{DynamicResource ThemeFontFamily}"/>
+                <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+            </Style>
+
+            <Style TargetType="ComboBoxItem">
+                <Setter Property="FontFamily" Value="{DynamicResource ThemeFontFamily}"/>
+                <Setter Property="Background" Value="{DynamicResource ThemeInputBg}"/>
+                <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+                <Setter Property="Padding" Value="8,6"/>
+                <Style.Triggers>
+                    <Trigger Property="IsHighlighted" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource ThemeMenuHover}"/>
+                    </Trigger>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource ThemeListSelectedBg}"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style TargetType="ComboBox">
+                <Setter Property="FontFamily" Value="{DynamicResource ThemeFontFamily}"/>
+                <Setter Property="Background" Value="{DynamicResource ThemeInputBg}"/>
+                <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource ThemeInputBorder}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Padding" Value="10,4"/>
+                <Setter Property="SnapsToDevicePixels" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ComboBox">
+                            <Grid>
+                                <ToggleButton Name="ToggleButton"
+                                              Focusable="False"
+                                              IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                              ClickMode="Press"
+                                              Background="{TemplateBinding Background}"
+                                              BorderBrush="{TemplateBinding BorderBrush}"
+                                              BorderThickness="{TemplateBinding BorderThickness}">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="ToggleButton">
+                                            <Border Background="{TemplateBinding Background}"
+                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                    CornerRadius="4">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="26"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Path Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                          Data="M 0 0 L 5 5 L 10 0 Z"
+                                                          Fill="{DynamicResource ThemeTextSecondary}"/>
+                                                </Grid>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                                <ContentPresenter Name="ContentSite"
+                                                  IsHitTestVisible="False"
+                                                  Content="{TemplateBinding SelectionBoxItem}"
+                                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                  Margin="10,3,28,3"
+                                                  VerticalAlignment="Center"
+                                                  HorizontalAlignment="Left"
+                                                  TextElement.FontFamily="{TemplateBinding FontFamily}"
+                                                  TextElement.Foreground="{TemplateBinding Foreground}"/>
+                                <Popup Name="Popup"
+                                       Placement="Bottom"
+                                       IsOpen="{TemplateBinding IsDropDownOpen}"
+                                       AllowsTransparency="True"
+                                       Focusable="False"
+                                       PopupAnimation="Slide">
+                                    <Grid Name="DropDown"
+                                          SnapsToDevicePixels="True"
+                                          MinWidth="{TemplateBinding ActualWidth}"
+                                          MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                        <Border Background="{DynamicResource ThemeInputBg}"
+                                                BorderBrush="{DynamicResource ThemeBorderStrong}"
+                                                BorderThickness="1"
+                                                CornerRadius="4">
+                                            <ScrollViewer Margin="2" SnapsToDevicePixels="True">
+                                                <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                            </ScrollViewer>
+                                        </Border>
+                                    </Grid>
+                                </Popup>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="ListBox">
+                <Setter Property="FontFamily" Value="{DynamicResource ThemeFontFamily}"/>
+                <Setter Property="Background" Value="{DynamicResource ThemeSurface}"/>
+                <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}"/>
+            </Style>
+
+            <Style TargetType="DataGrid">
+                <Setter Property="FontFamily" Value="{DynamicResource ThemeFontFamily}"/>
+                <Setter Property="Background" Value="{DynamicResource ThemeSurface}"/>
+                <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+                <Setter Property="RowBackground" Value="{DynamicResource ThemeSurface}"/>
+                <Setter Property="AlternatingRowBackground" Value="{DynamicResource ThemeSurfaceSoft}"/>
+                <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource ThemeBorder}"/>
+                <Setter Property="VerticalGridLinesBrush" Value="{DynamicResource ThemeBorder}"/>
+            </Style>
+
+            <Style TargetType="DataGridColumnHeader">
+                <Setter Property="FontFamily" Value="{DynamicResource ThemeFontFamily}"/>
+                <Setter Property="Background" Value="{DynamicResource ThemeSurfaceAlt}"/>
+                <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Padding" Value="10,6"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}"/>
+                <Setter Property="BorderThickness" Value="0,0,1,1"/>
+            </Style>
+
+            <Style TargetType="DataGridRow">
+                <Setter Property="FontFamily" Value="{DynamicResource ThemeFontFamily}"/>
+                <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+                <Style.Triggers>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource ThemeListSelectedBg}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style TargetType="DataGridCell">
+                <Setter Property="BorderThickness" Value="0"/>
+                <Style.Triggers>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style TargetType="ToolTip">
+                <Setter Property="FontFamily" Value="{DynamicResource ThemeFontFamily}"/>
+                <Setter Property="FontSize" Value="{DynamicResource FontSizeBase}"/>
+                <Setter Property="Background" Value="{DynamicResource ThemeSurface}"/>
+                <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderStrong}"/>
+            </Style>
+
+            <Style TargetType="Calendar">
+                <Setter Property="FontFamily" Value="{DynamicResource ThemeFontFamily}"/>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

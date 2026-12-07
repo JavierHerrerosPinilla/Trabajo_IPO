@@ -1,0 +1,783 @@
+<UserControl x:Class="Eventos.control_configuracion"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource ThemeAppBg}"
+             FontFamily="{DynamicResource ThemeFontFamily}"
+             FontSize="{DynamicResource FontSizeBase}">
+
+    <UserControl.Resources>
+
+        <!-- TARJETAS -->
+
+        <Style x:Key="Tarjeta" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurface}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="20"/>
+        </Style>
+
+        <!-- TÍTULOS DE LAS TARJETAS -->
+
+        <Style x:Key="TituloTarjeta" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSize19}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- ICONOS -->
+
+        <Style x:Key="Icono" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,12,0"/>
+        </Style>
+
+        <!-- ETIQUETAS -->
+
+        <Style x:Key="Etiqueta" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSize14}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+
+        <!-- VALORES -->
+
+        <Style x:Key="Valor" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSize14}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextSecondary}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+
+        <!-- TEXTOS INFORMATIVOS -->
+
+        <Style x:Key="TextoInformativo" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSize13}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextSecondary}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <!-- BOTÓN PRINCIPAL -->
+
+        <Style x:Key="BotonVerde" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentFg}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,9"/>
+            <Setter Property="MinHeight" Value="38"/>
+            <Setter Property="FontSize" Value="{DynamicResource FontSize14}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <!-- BOTÓN SECUNDARIO -->
+
+        <Style x:Key="BotonSecundario"
+               TargetType="Button"
+               BasedOn="{StaticResource BotonVerde}">
+
+            <Setter Property="Background" Value="{DynamicResource ThemeSurface}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+
+        </Style>
+
+        <!-- DESPLEGABLES -->
+
+        <Style x:Key="Desplegable" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="FontSize" Value="{DynamicResource FontSize14}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeInputBg}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeInputBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid Margin="30,25">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- CABECERA -->
+
+        <StackPanel Grid.Row="0"
+                    Margin="0,0,0,22">
+
+            <TextBlock Text="{DynamicResource LocCfgTitulo}"
+                       FontSize="{DynamicResource FontSize30}"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource ThemeTextPrimary}"/>
+
+            <TextBlock
+                Text="{DynamicResource LocCfgSubtitulo}"
+                FontSize="{DynamicResource FontSize16}"
+                Foreground="{DynamicResource ThemeTextSecondary}"
+                TextWrapping="Wrap"
+                Margin="0,10,0,0"/>
+
+        </StackPanel>
+
+        <!-- CONTENIDO DESPLAZABLE -->
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Auto">
+
+            <Grid Margin="0,0,10,0"
+                  MinWidth="580">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- ============================== -->
+                <!-- MI PERFIL -->
+                <!-- ============================== -->
+
+                <Border Grid.Row="0"
+                        Grid.Column="0"
+                        Style="{StaticResource Tarjeta}">
+
+                    <StackPanel>
+
+                        <!-- TÍTULO -->
+
+                        <StackPanel Orientation="Horizontal"
+                                    Margin="0,0,0,20">
+
+                            <TextBlock Text="&#xE77B;"
+                                       Style="{StaticResource Icono}"/>
+
+                            <TextBlock Text="{DynamicResource LocCfgMiPerfil}"
+                                       Style="{StaticResource TituloTarjeta}"/>
+
+                        </StackPanel>
+
+                        <!-- FOTO DE PERFIL -->
+
+                        <Grid Width="95"
+                              Height="95"
+                              HorizontalAlignment="Center"
+                              Margin="0,0,0,12">
+
+                            <Ellipse Fill="{DynamicResource ThemeSurfaceAlt}"
+                                     Stroke="{DynamicResource ThemeInputBorder}"
+                                     StrokeThickness="1"/>
+
+                            <!-- ICONO PROVISIONAL -->
+
+                            <TextBlock x:Name="iconoPerfil"
+                                       Text="&#xE77B;"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       FontSize="48"
+                                       Foreground="{DynamicResource ThemeAccent}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+
+                            <!-- FOTOGRAFÍA DEL GESTOR -->
+
+                            <Ellipse x:Name="fotoPerfil"
+                                     Visibility="Collapsed">
+
+                                <Ellipse.Fill>
+
+                                    <ImageBrush x:Name="imagenPerfil"
+                                                Stretch="UniformToFill"/>
+
+                                </Ellipse.Fill>
+
+                            </Ellipse>
+
+                        </Grid>
+
+                        <!-- NOMBRE DEL GESTOR -->
+
+                        <TextBlock x:Name="txtNombrePerfil"
+                                   Text="{DynamicResource LocShellRolAdmin}"
+                                   FontSize="{DynamicResource FontSize21}"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource ThemeTextPrimary}"
+                                   HorizontalAlignment="Center"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"/>
+
+                        <TextBlock Text="{DynamicResource LocShellGestor}"
+                                   FontSize="{DynamicResource FontSize14}"
+                                   Foreground="{DynamicResource ThemeTextSecondary}"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,5,0,15"/>
+
+                        <Separator Margin="0,0,0,16" Background="{DynamicResource ThemeBorder}"/>
+
+                        <!-- NOMBRE Y APELLIDOS -->
+
+                        <TextBlock Text="{DynamicResource LocCfgNombreApellidos}"
+                                   Style="{StaticResource Etiqueta}"/>
+
+                        <TextBlock x:Name="txtNombreCompleto"
+                                   Text="{DynamicResource LocShellRolAdmin}"
+                                   Style="{StaticResource Valor}"/>
+
+                        <!-- USUARIO -->
+
+                        <TextBlock Text="{DynamicResource LocCfgNombreUsuario}"
+                                   Style="{StaticResource Etiqueta}"/>
+
+                        <TextBlock x:Name="txtUsuarioPerfil"
+                                   Text="admin"
+                                   Style="{StaticResource Valor}"/>
+
+                        <!-- ÚLTIMO ACCESO -->
+
+                        <TextBlock Text="{DynamicResource LocCfgUltimoAcceso}"
+                                   Style="{StaticResource Etiqueta}"/>
+
+                        <TextBlock x:Name="txtUltimoAcceso"
+                                   Text="{DynamicResource LocCfgPendienteRegistrar}"
+                                   Style="{StaticResource Valor}"/>
+
+                        <!-- BOTONES DEL PERFIL -->
+
+                        <Button x:Name="btnEditarPerfil"
+                                Content="{DynamicResource LocCfgEditarPerfil}"
+                                Style="{StaticResource BotonSecundario}"
+                                Margin="0,5,0,10"
+                                ToolTip="{DynamicResource LocCfgEditarPerfilTip}"
+                                Click="btnEditarPerfil_Click"/>
+
+                        <Button x:Name="btnCambiarFoto"
+                                Content="{DynamicResource LocCfgCambiarFoto}"
+                                Style="{StaticResource BotonSecundario}"
+                                ToolTip="{DynamicResource LocCfgCambiarFotoTip}"
+                                Click="btnCambiarFoto_Click"/>
+
+                        <Button x:Name="btnQuitarFoto"
+                                Content="{DynamicResource LocCfgQuitarFoto}"
+                                Style="{StaticResource BotonSecundario}"
+                                Margin="0,10,0,0"
+                                ToolTip="{DynamicResource LocCfgQuitarFotoTip}"
+                                Visibility="Collapsed"
+                                Click="btnQuitarFoto_Click"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!-- ============================== -->
+                <!-- APARIENCIA Y ACCESIBILIDAD -->
+                <!-- ============================== -->
+
+                <Border Grid.Row="0"
+                        Grid.Column="2"
+                        Style="{StaticResource Tarjeta}">
+
+                    <StackPanel>
+
+                        <!-- TÍTULO -->
+
+                        <StackPanel Orientation="Horizontal"
+                                    Margin="0,0,0,15">
+
+                            <TextBlock Text="&#xE790;"
+                                       Style="{StaticResource Icono}"/>
+
+                            <TextBlock Text="{DynamicResource LocCfgApariencia}"
+                                       Style="{StaticResource TituloTarjeta}"
+                                       TextWrapping="Wrap"/>
+
+                        </StackPanel>
+
+                        <TextBlock
+                            Text="{DynamicResource LocCfgAparienciaSub}"
+                            Style="{StaticResource TextoInformativo}"
+                            Margin="0,0,0,20"/>
+
+                        <!-- TAMAÑO DEL TEXTO -->
+
+                        <TextBlock Text="{DynamicResource LocCfgTamanoTexto}"
+                                   Style="{StaticResource Etiqueta}"/>
+
+                        <ComboBox x:Name="cmbTamanoTexto"
+                                  Style="{StaticResource Desplegable}"
+                                  SelectedIndex="1"
+                                  SelectionChanged="cmbTamanoTexto_SelectionChanged"
+                                  ToolTip="{DynamicResource LocCfgTamanoTip}"
+                                  AutomationProperties.Name="{DynamicResource LocCfgTamanoTexto}">
+
+                            <ComboBoxItem Content="{DynamicResource LocCfgTamanoPequeno}"/>
+                            <ComboBoxItem Content="{DynamicResource LocCfgTamanoNormal}"/>
+                            <ComboBoxItem Content="{DynamicResource LocCfgTamanoGrande}"/>
+
+                        </ComboBox>
+
+                        <!-- TIPO DE LETRA -->
+
+                        <TextBlock Text="{DynamicResource LocCfgTipoLetra}"
+                                   Style="{StaticResource Etiqueta}"/>
+
+                        <ComboBox x:Name="cmbTipoLetra"
+                                  Style="{StaticResource Desplegable}"
+                                  SelectedIndex="0"
+                                  SelectionChanged="cmbTipoLetra_SelectionChanged"
+                                  ToolTip="{DynamicResource LocCfgFuenteTip}"
+                                  AutomationProperties.Name="{DynamicResource LocCfgTipoLetra}">
+
+                            <ComboBoxItem Content="Segoe UI" FontFamily="Segoe UI"/>
+                            <ComboBoxItem Content="Arial" FontFamily="Arial"/>
+                            <ComboBoxItem Content="Verdana" FontFamily="Verdana"/>
+                            <ComboBoxItem Content="Tahoma" FontFamily="Tahoma"/>
+                            <ComboBoxItem Content="Times New Roman" FontFamily="Times New Roman"/>
+
+                        </ComboBox>
+
+                        <!-- TEMA -->
+
+                        <TextBlock Text="{DynamicResource LocCfgTemaApp}"
+                                   Style="{StaticResource Etiqueta}"/>
+
+                        <ComboBox x:Name="cmbTema"
+                                  Style="{StaticResource Desplegable}"
+                                  SelectedIndex="0"
+                                  Margin="0,0,0,6"
+                                  SelectionChanged="cmbTema_SelectionChanged"
+                                  AutomationProperties.Name="{DynamicResource LocCfgTemaApp}"
+                                  ToolTip="{DynamicResource LocCfgTemaTip}">
+
+                            <ComboBoxItem Content="{DynamicResource LocTemaOriginal}"/>
+                            <ComboBoxItem Content="{DynamicResource LocTemaOscuro}"/>
+                            <ComboBoxItem Content="{DynamicResource LocTemaAltoContraste}"/>
+                            <ComboBoxItem Content="{DynamicResource LocTemaDeuteranopia}"/>
+                            <ComboBoxItem Content="{DynamicResource LocTemaTritanopia}"/>
+
+                        </ComboBox>
+
+                        <TextBlock x:Name="txtDescripcionTema"
+                                   Text="{DynamicResource LocTemaDescOriginal}"
+                                   Style="{StaticResource TextoInformativo}"
+                                   Margin="0,0,0,14"/>
+
+                        <!-- VISTA PREVIA -->
+
+                        <TextBlock Text="{DynamicResource LocCfgVistaPrevia}"
+                                   Style="{StaticResource Etiqueta}"
+                                   Margin="0,2,0,8"/>
+
+                        <Border x:Name="panelVistaPrevia"
+                                Background="{DynamicResource ThemeAppBg}"
+                                BorderBrush="{DynamicResource ThemeBorder}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="15">
+
+                            <StackPanel x:Name="contenidoVistaPrevia">
+
+                                <TextBlock x:Name="txtTituloVistaPrevia"
+                                           Text="{DynamicResource LocInicioBienvenido}"
+                                           FontSize="{DynamicResource FontSize18}"
+                                           FontWeight="Bold"
+                                           Foreground="{DynamicResource ThemeTextPrimary}"
+                                           TextWrapping="Wrap"/>
+
+                                <TextBlock x:Name="txtDescripcionVistaPrevia"
+                                           Text="{DynamicResource LocCfgVistaPreviaDesc}"
+                                           FontSize="{DynamicResource FontSize14}"
+                                           Foreground="{DynamicResource ThemeTextSecondary}"
+                                           TextWrapping="Wrap"
+                                           Margin="0,8,0,12"/>
+
+                                <!-- MUESTRA DE ESTADOS CROMÁTICOS -->
+
+                                <WrapPanel Margin="0,0,0,12">
+                                    <Border Background="{DynamicResource ThemeEstadoLibreBg}"
+                                            CornerRadius="4" Padding="8,4" Margin="0,0,8,4">
+                                        <TextBlock Text="{DynamicResource LocDispChipLibre}" FontSize="{DynamicResource FontSize12}" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource ThemeEstadoLibreFg}"/>
+                                    </Border>
+                                    <Border Background="{DynamicResource ThemeEstadoReservadoBg}"
+                                            CornerRadius="4" Padding="8,4" Margin="0,0,8,4">
+                                        <TextBlock Text="{DynamicResource LocDispChipReservado}" FontSize="{DynamicResource FontSize12}" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource ThemeEstadoReservadoFg}"/>
+                                    </Border>
+                                    <Border Background="{DynamicResource ThemeEstadoOcupadoBg}"
+                                            CornerRadius="4" Padding="8,4" Margin="0,0,0,4">
+                                        <TextBlock Text="{DynamicResource LocDispChipOcupado}" FontSize="{DynamicResource FontSize12}" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource ThemeEstadoOcupadoFg}"/>
+                                    </Border>
+                                </WrapPanel>
+
+                                <!-- EJEMPLO VISUAL DE BOTÓN -->
+
+                                <Border x:Name="btnVistaPrevia"
+                                        Background="{DynamicResource ThemeAccent}"
+                                        CornerRadius="4"
+                                        Padding="12,9">
+
+                                    <TextBlock x:Name="txtBotonVistaPrevia"
+                                               Text="{DynamicResource LocCfgVistaPreviaBtn}"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource ThemeAccentFg}"
+                                               FontSize="{DynamicResource FontSize14}"
+                                               TextAlignment="Center"/>
+
+                                </Border>
+
+                            </StackPanel>
+
+                        </Border>
+
+                        <TextBlock
+                            Text="{DynamicResource LocCfgNotaTema}"
+                            Style="{StaticResource TextoInformativo}"
+                            Margin="0,12,0,0"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!-- ============================== -->
+                <!-- SEGURIDAD -->
+                <!-- ============================== -->
+
+                <Border Grid.Row="2"
+                        Grid.Column="0"
+                        Style="{StaticResource Tarjeta}">
+
+                    <StackPanel>
+
+                        <!-- TÍTULO -->
+
+                        <StackPanel Orientation="Horizontal"
+                                    Margin="0,0,0,15">
+
+                            <TextBlock Text="&#xEA18;"
+                                       Style="{StaticResource Icono}"/>
+
+                            <TextBlock Text="{DynamicResource LocCfgSeguridad}"
+                                       Style="{StaticResource TituloTarjeta}"/>
+
+                        </StackPanel>
+
+                        <TextBlock
+                            Text="{DynamicResource LocCfgSeguridadSub}"
+                            Style="{StaticResource TextoInformativo}"
+                            Margin="0,0,0,18"/>
+
+                        <TextBlock Text="{DynamicResource LocCfgPassAcceso}"
+                                   Style="{StaticResource Etiqueta}"/>
+
+                        <Border Background="{DynamicResource ThemeAppBg}"
+                                BorderBrush="{DynamicResource ThemeBorder}"
+                                BorderThickness="1"
+                                CornerRadius="5"
+                                Padding="12,9"
+                                Margin="0,0,0,15">
+
+                            <StackPanel Orientation="Horizontal">
+
+                                <TextBlock Text="&#xE72E;"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           Foreground="{DynamicResource ThemeTextSecondary}"
+                                           FontSize="17"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,10,0"/>
+
+                                <TextBlock x:Name="txtMascaraContrasena"
+                                           Text="●●●●●●●●"
+                                           FontSize="{DynamicResource FontSize15}"
+                                           Foreground="{DynamicResource ThemeTextPrimary}"
+                                           VerticalAlignment="Center"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                        <Button x:Name="btnCambiarContrasena"
+                                Content="{DynamicResource LocCfgCambiarPass}"
+                                Style="{StaticResource BotonSecundario}"
+                                ToolTip="{DynamicResource LocCfgCambiarPassTip}"
+                                Click="btnCambiarContrasena_Click"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!-- ============================== -->
+                <!-- IDIOMA Y REGIÓN -->
+                <!-- ============================== -->
+
+                <Border Grid.Row="2"
+                        Grid.Column="2"
+                        Style="{StaticResource Tarjeta}">
+
+                    <StackPanel>
+
+                        <!-- TÍTULO -->
+
+                        <StackPanel Orientation="Horizontal"
+                                    Margin="0,0,0,15">
+
+                            <TextBlock Text="&#xE774;"
+                                       Style="{StaticResource Icono}"/>
+
+                            <TextBlock Text="{DynamicResource LocCfgIdiomaRegion}"
+                                       Style="{StaticResource TituloTarjeta}"/>
+
+                        </StackPanel>
+
+                        <TextBlock
+                            Text="{DynamicResource LocCfgIdiomaSub}"
+                            Style="{StaticResource TextoInformativo}"
+                            Margin="0,0,0,18"/>
+
+                        <TextBlock Text="{DynamicResource LocCfgIdiomaApp}"
+                                   Style="{StaticResource Etiqueta}"/>
+
+                        <ComboBox x:Name="cmbIdioma"
+                                  Style="{StaticResource Desplegable}"
+                                  SelectedIndex="0"
+                                  SelectionChanged="cmbIdioma_SelectionChanged"
+                                  AutomationProperties.Name="{DynamicResource LocCfgIdiomaApp}"
+                                  ToolTip="{DynamicResource LocCfgIdiomaTip}">
+
+                            <ComboBoxItem Content="Español"/>
+                            <ComboBoxItem Content="English"/>
+                            <ComboBoxItem Content="Italiano"/>
+                            <ComboBoxItem Content="Português"/>
+
+                        </ComboBox>
+
+                        <Border Background="{DynamicResource ThemeSurfaceAlt}"
+                                CornerRadius="5"
+                                Padding="12">
+
+                            <StackPanel Orientation="Horizontal">
+
+                                <TextBlock Text="&#xE946;"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="17"
+                                           Foreground="{DynamicResource ThemeAccent}"
+                                           Margin="0,0,10,0"
+                                           VerticalAlignment="Center"/>
+
+                                <TextBlock
+                                    Text="{DynamicResource LocCfgIdiomasDisponibles}"
+                                    Foreground="{DynamicResource ThemeTextPrimary}"
+                                    FontSize="{DynamicResource FontSize13}"
+                                    TextWrapping="Wrap"
+                                    VerticalAlignment="Center"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!-- ============================== -->
+                <!-- ACERCA DE VALLE VERDE -->
+                <!-- ============================== -->
+
+                <Border Grid.Row="4"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="3"
+                        Style="{StaticResource Tarjeta}">
+
+                    <StackPanel>
+
+                        <!-- TÍTULO -->
+
+                        <StackPanel Orientation="Horizontal"
+                                    Margin="0,0,0,20">
+
+                            <TextBlock Text="&#xE946;"
+                                       Style="{StaticResource Icono}"/>
+
+                            <TextBlock Text="{DynamicResource LocCfgAcerca}"
+                                       Style="{StaticResource TituloTarjeta}"/>
+
+                        </StackPanel>
+
+                        <!-- IDENTIDAD DE LA APLICACIÓN -->
+
+                        <StackPanel Orientation="Horizontal"
+                                    Margin="0,0,0,18">
+
+                            <Image Source="/imagenes/cabaña1.png"
+                                   Width="65"
+                                   Height="65"
+                                   Stretch="Uniform"
+                                   Margin="0,0,15,0"/>
+
+                            <StackPanel VerticalAlignment="Center">
+
+                                <TextBlock Text="{DynamicResource LocAppMarcaCompleta}"
+                                           FontSize="{DynamicResource FontSize21}"
+                                           FontWeight="Bold"
+                                           Foreground="{DynamicResource ThemeTextPrimary}"/>
+
+                                <TextBlock Text="{DynamicResource LocCfgVersion}"
+                                           FontSize="{DynamicResource FontSize14}"
+                                           Foreground="{DynamicResource ThemeTextSecondary}"
+                                           Margin="0,5,0,0"/>
+
+                            </StackPanel>
+
+                        </StackPanel>
+
+                        <Separator Margin="0,0,0,18" Background="{DynamicResource ThemeBorder}"/>
+
+                        <!-- INFORMACIÓN ACADÉMICA -->
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- COLUMNA IZQUIERDA -->
+
+                            <StackPanel Grid.Column="0">
+
+                                <TextBlock Text="{DynamicResource LocCfgAsignatura}"
+                                           Style="{StaticResource Etiqueta}"/>
+
+                                <TextBlock Text="{DynamicResource LocCfgAsignaturaValor}"
+                                           Style="{StaticResource Valor}"/>
+
+                                <TextBlock Text="{DynamicResource LocCfgUniversidad}"
+                                           Style="{StaticResource Etiqueta}"/>
+
+                                <TextBlock Text="Universidad de Castilla-La Mancha"
+                                           Style="{StaticResource Valor}"/>
+
+                                <TextBlock Text="{DynamicResource LocCfgTecnologia}"
+                                           Style="{StaticResource Etiqueta}"/>
+
+                                <TextBlock Text="WPF · C# · .NET"
+                                           Style="{StaticResource Valor}"/>
+
+                            </StackPanel>
+
+                            <!-- COLUMNA DERECHA -->
+
+                            <StackPanel Grid.Column="2">
+
+                                <TextBlock Text="{DynamicResource LocCfgCurso}"
+                                           Style="{StaticResource Etiqueta}"/>
+
+                                <TextBlock Text="2026/2027"
+                                           Style="{StaticResource Valor}"/>
+
+                                <TextBlock Text="{DynamicResource LocCfgAutores}"
+                                           Style="{StaticResource Etiqueta}"/>
+
+                                <TextBlock x:Name="txtAutores"
+                                           Text="{DynamicResource LocComunPendiente}"
+                                           Style="{StaticResource Valor}"/>
+
+                                <TextBlock Text="{DynamicResource LocCfgFechaRealizacion}"
+                                           Style="{StaticResource Etiqueta}"/>
+
+                                <TextBlock x:Name="txtFechaRealizacion"
+                                           Text="{DynamicResource LocComunPendiente}"
+                                           Style="{StaticResource Valor}"/>
+
+                            </StackPanel>
+
+                        </Grid>
+
+                        <Separator Margin="0,0,0,12" Background="{DynamicResource ThemeBorder}"/>
+
+                        <TextBlock
+                            Text="{DynamicResource LocCfgAcercaPie}"
+                            Style="{StaticResource TextoInformativo}"/>
+
+                    </StackPanel>
+
+                </Border>
+
+            </Grid>
+
+        </ScrollViewer>
+
+        <!-- ============================== -->
+        <!-- BOTONES INFERIORES -->
+        <!-- ============================== -->
+
+        <Border Grid.Row="2"
+                BorderBrush="{DynamicResource ThemeBorder}"
+                BorderThickness="0,1,0,0"
+                Padding="0,15,0,0"
+                Margin="0,18,0,0">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- MENSAJE DE ESTADO -->
+
+                <TextBlock x:Name="txtEstadoConfiguracion"
+                           Grid.Column="0"
+                           Text="{DynamicResource LocCfgEstadoInicial}"
+                           Foreground="{DynamicResource ThemeTextSecondary}"
+                           FontSize="{DynamicResource FontSize13}"
+                           TextWrapping="Wrap"
+                           VerticalAlignment="Center"
+                           Margin="0,0,15,0"/>
+
+                <!-- BOTONES -->
+
+                <WrapPanel Grid.Column="1"
+                           HorizontalAlignment="Right">
+
+                    <Button x:Name="btnRestaurarValores"
+                            Content="{DynamicResource LocCfgRestaurar}"
+                            Style="{StaticResource BotonSecundario}"
+                            ToolTip="{DynamicResource LocTipCfgRestaurar}"
+                            Margin="0,0,10,0"
+                            Click="btnRestaurarValores_Click"/>
+
+                    <Button x:Name="btnGuardarCambios"
+                            Content="{DynamicResource LocCfgGuardar}"
+                            Style="{StaticResource BotonVerde}"
+                            ToolTip="{DynamicResource LocTipCfgGuardar}"
+                            Click="btnGuardarCambios_Click"/>
+
+                </WrapPanel>
+
+            </Grid>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>

@@ -1,0 +1,630 @@
+<UserControl x:Class="Eventos.control_actividades"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource ThemeAppBg}"
+             FontFamily="{DynamicResource ThemeFontFamily}"
+             FontSize="{DynamicResource FontSizeBase}">
+
+    <UserControl.Resources>
+
+        <!-- BOTÓN PRINCIPAL -->
+
+        <Style x:Key="BotonPrincipal" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentFg}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="MinHeight" Value="38"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <!-- BOTÓN SECUNDARIO -->
+
+        <Style x:Key="BotonSecundario"
+               TargetType="Button"
+               BasedOn="{StaticResource BotonPrincipal}">
+
+            <Setter Property="Background" Value="{DynamicResource ThemeSurface}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+
+        </Style>
+
+        <!-- BOTÓN ELIMINAR -->
+
+        <Style x:Key="BotonEliminar"
+               TargetType="Button"
+               BasedOn="{StaticResource BotonSecundario}">
+
+            <Setter Property="Foreground" Value="{DynamicResource ThemeDanger}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeDanger}"/>
+
+        </Style>
+
+        <!-- ETIQUETAS -->
+
+        <Style x:Key="Etiqueta" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+            <Setter Property="FontSize" Value="{DynamicResource FontSize14}"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+
+        <!-- VALORES DE LOS DATOS -->
+
+        <Style x:Key="ValorDato" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextSecondary}"/>
+            <Setter Property="FontSize" Value="{DynamicResource FontSize14}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+
+        <!-- TÍTULOS DE SECCIÓN -->
+
+        <Style x:Key="TituloSeccion" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSize19}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextPrimary}"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+
+        <!-- FILTROS -->
+
+        <Style x:Key="Filtro" TargetType="ComboBox"
+               BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="MinWidth" Value="140"/>
+        </Style>
+
+        <!-- TARJETAS BLANCAS -->
+
+        <Style x:Key="Tarjeta" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurface}"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid Margin="30,25">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- CABECERA DEL APARTADO -->
+
+        <StackPanel Grid.Row="0"
+                    Margin="0,0,0,20">
+
+            <TextBlock Text="{DynamicResource LocActTitulo}"
+                       FontSize="{DynamicResource FontSize30}"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource ThemeTextPrimary}"/>
+
+            <TextBlock
+                Text="{DynamicResource LocActSubtitulo}"
+                FontSize="{DynamicResource FontSize16}"
+                Foreground="{DynamicResource ThemeTextSecondary}"
+                TextWrapping="Wrap"
+                Margin="0,10,0,0"/>
+
+        </StackPanel>
+
+        <!-- FILTROS -->
+
+        <Border Grid.Row="1"
+                Style="{StaticResource Tarjeta}"
+                Margin="0,0,0,20">
+
+            <WrapPanel>
+
+                <!-- ÁREA -->
+
+                <StackPanel Margin="0,0,20,8">
+
+                    <TextBlock Text="{DynamicResource LocActAreaCamping}"
+                               Style="{StaticResource Etiqueta}"/>
+
+                    <ComboBox x:Name="cmbArea"
+                              Width="160"
+                              Style="{StaticResource Filtro}"
+                              ToolTip="{DynamicResource LocTipActFiltroArea}"
+                              SelectionChanged="Filtro_Changed"/>
+
+                </StackPanel>
+
+                <!-- DESTINATARIOS -->
+
+                <StackPanel Margin="0,0,20,8">
+
+                    <TextBlock Text="{DynamicResource LocActDestinatarios}"
+                               Style="{StaticResource Etiqueta}"/>
+
+                    <ComboBox x:Name="cmbDestinatarios"
+                              Width="140"
+                              Style="{StaticResource Filtro}"
+                              ToolTip="{DynamicResource LocTipActFiltroDest}"
+                              SelectionChanged="Filtro_Changed"/>
+
+                </StackPanel>
+
+                <!-- MONITOR -->
+
+                <StackPanel Margin="0,0,20,8">
+
+                    <TextBlock Text="{DynamicResource LocActMonitor}"
+                               Style="{StaticResource Etiqueta}"/>
+
+                    <ComboBox x:Name="cmbMonitor"
+                              Width="175"
+                              Style="{StaticResource Filtro}"
+                              ToolTip="{DynamicResource LocTipActFiltroMonitor}"
+                              SelectionChanged="Filtro_Changed"/>
+
+                </StackPanel>
+
+                <!-- DÍA DE LA SEMANA -->
+
+                <StackPanel Margin="0,0,20,8">
+
+                    <TextBlock Text="{DynamicResource LocActDiaSemana}"
+                               Style="{StaticResource Etiqueta}"/>
+
+                    <ComboBox x:Name="cmbDia"
+                              Width="145"
+                              Style="{StaticResource Filtro}"
+                              ToolTip="{DynamicResource LocTipActFiltroDia}"
+                              SelectionChanged="Filtro_Changed"/>
+
+                </StackPanel>
+
+                <!-- LIMPIAR FILTROS -->
+
+                <Button Content="{DynamicResource LocComunLimpiarFiltros}"
+                        Style="{StaticResource BotonSecundario}"
+                        ToolTip="{DynamicResource LocTipLimpiarFiltros}"
+                        VerticalAlignment="Bottom"
+                        Margin="0,0,0,8"
+                        Click="btnLimpiarFiltros_Click"/>
+
+            </WrapPanel>
+
+        </Border>
+
+        <!-- LISTADO Y FICHA DE LA ACTIVIDAD -->
+
+        <Grid Grid.Row="2">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="1.5*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- LISTADO DE ACTIVIDADES -->
+
+            <Border Grid.Column="0"
+                    Style="{StaticResource Tarjeta}">
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                               Text="{DynamicResource LocActListado}"
+                               Style="{StaticResource TituloSeccion}"/>
+
+                    <!-- BOTÓN NUEVA ACTIVIDAD -->
+
+                    <Button x:Name="btnNuevaActividad"
+                            Grid.Row="1"
+                            Content="{DynamicResource LocActNueva}"
+                            Style="{StaticResource BotonPrincipal}"
+                            ToolTip="{DynamicResource LocTipActNueva}"
+                            HorizontalAlignment="Stretch"
+                            Margin="0,0,0,15"
+                            Click="btnNuevaActividad_Click"/>
+
+                    <!-- LISTADO DE TARJETAS -->
+
+                    <ListBox x:Name="dgActividades"
+                             Grid.Row="2"
+                             Background="{DynamicResource ThemeSurface}"
+                             BorderThickness="0"
+                             SelectionMode="Single"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             SelectionChanged="dgActividades_SelectionChanged">
+
+                        <ListBox.ItemContainerStyle>
+
+                            <Style TargetType="ListBoxItem">
+
+                                <Setter Property="HorizontalContentAlignment"
+                                        Value="Stretch"/>
+
+                                <Setter Property="Padding"
+                                        Value="12"/>
+
+                                <Setter Property="Margin"
+                                        Value="0,0,0,6"/>
+
+                                <Setter Property="Background"
+                                        Value="{DynamicResource ThemeSurface}"/>
+
+                                <Setter Property="BorderBrush"
+                                        Value="{DynamicResource ThemeBorder}"/>
+
+                                <Setter Property="BorderThickness"
+                                        Value="1"/>
+
+                                <Setter Property="Cursor"
+                                        Value="Hand"/>
+
+                                <Setter Property="Template">
+
+                                    <Setter.Value>
+
+                                        <ControlTemplate TargetType="ListBoxItem">
+
+                                            <Border Background="{TemplateBinding Background}"
+                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                    Padding="{TemplateBinding Padding}"
+                                                    CornerRadius="7">
+
+                                                <ContentPresenter
+                                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+
+                                            </Border>
+
+                                        </ControlTemplate>
+
+                                    </Setter.Value>
+
+                                </Setter>
+
+                                <Style.Triggers>
+
+                                    <Trigger Property="IsMouseOver"
+                                             Value="True">
+
+                                        <Setter Property="Background"
+                                                Value="{DynamicResource ThemeSurfaceSoft}"/>
+
+                                    </Trigger>
+
+                                    <Trigger Property="IsSelected"
+                                             Value="True">
+
+                                        <Setter Property="Background"
+                                                Value="{DynamicResource ThemeListSelectedBg}"/>
+
+                                        <Setter Property="BorderBrush"
+                                                Value="{DynamicResource ThemeAccentSoft}"/>
+
+                                    </Trigger>
+
+                                    <Trigger Property="IsKeyboardFocused"
+                                             Value="True">
+
+                                        <Setter Property="BorderBrush"
+                                                Value="{DynamicResource ThemeAccent}"/>
+
+                                    </Trigger>
+
+                                </Style.Triggers>
+
+                            </Style>
+
+                        </ListBox.ItemContainerStyle>
+
+                        <ListBox.ItemTemplate>
+
+                            <DataTemplate>
+
+                                <StackPanel>
+
+                                    <!-- NOMBRE -->
+
+                                    <TextBlock Text="{Binding NombreVisible}"
+                                               FontSize="{DynamicResource FontSize16}"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource ThemeTextPrimary}"
+                                               TextWrapping="Wrap"/>
+
+                                    <!-- CÓDIGO Y ÁREA -->
+
+                                    <TextBlock Foreground="{DynamicResource ThemeTextSecondary}"
+                                               FontSize="{DynamicResource FontSize13}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,5,0,0">
+
+                                        <Run Text="{Binding Codigo, Mode=OneWay}"/>
+                                        <Run Text=" · "/>
+                                        <Run Text="{Binding AreaVisible, Mode=OneWay}"/>
+
+                                    </TextBlock>
+
+                                    <!-- HORARIO -->
+
+                                    <TextBlock Text="{Binding Horario}"
+                                               Foreground="{DynamicResource ThemeTextSecondary}"
+                                               FontSize="{DynamicResource FontSize13}"
+                                               Margin="0,5,0,0"/>
+
+                                    <!-- DÍAS -->
+
+                                    <TextBlock Text="{Binding TextoDias}"
+                                               Foreground="{DynamicResource ThemeTextSecondary}"
+                                               FontSize="{DynamicResource FontSize13}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,5,0,0"/>
+
+                                </StackPanel>
+
+                            </DataTemplate>
+
+                        </ListBox.ItemTemplate>
+
+                    </ListBox>
+
+                    <!-- CONTADOR DE ACTIVIDADES -->
+
+                    <TextBlock x:Name="txtTotalActividades"
+                               Grid.Row="3"
+                               Text="{DynamicResource LocActCountCero}"
+                               Foreground="{DynamicResource ThemeTextSecondary}"
+                               Margin="0,12,0,0"/>
+
+                </Grid>
+
+            </Border>
+
+            <!-- FICHA DE LA ACTIVIDAD SELECCIONADA -->
+
+            <Border Grid.Column="2"
+                    Style="{StaticResource Tarjeta}">
+
+                <Grid>
+
+                    <!-- MENSAJE SIN SELECCIÓN -->
+
+                    <TextBlock x:Name="txtSinSeleccion"
+                               Text="{DynamicResource LocActSinSeleccion}"
+                               Foreground="{DynamicResource ThemeTextSecondary}"
+                               FontSize="{DynamicResource FontSize16}"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"/>
+
+                    <ScrollViewer x:Name="scrollDetalles"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  Visibility="Collapsed">
+
+                        <StackPanel x:Name="panelDetalles"
+                                    Margin="0,0,10,0">
+
+                            <!-- INFORMACIÓN PRINCIPAL -->
+
+                            <TextBlock Text="{Binding NombreVisible}"
+                                       FontSize="{DynamicResource FontSize25}"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource ThemeTextPrimary}"
+                                       TextWrapping="Wrap"/>
+
+                            <TextBlock Text="{Binding Codigo}"
+                                       FontSize="{DynamicResource FontSize14}"
+                                       Foreground="{DynamicResource ThemeTextSecondary}"
+                                       Margin="0,8,0,5"/>
+
+                            <TextBlock Text="{Binding AreaVisible}"
+                                       Foreground="{DynamicResource ThemeAccent}"
+                                       FontSize="{DynamicResource FontSize16}"
+                                       Margin="0,0,0,15"/>
+
+                            <!-- BOTONES DE LA ACTIVIDAD SELECCIONADA -->
+
+                            <WrapPanel Margin="0,0,0,15">
+
+                                <Button x:Name="btnEditarActividad"
+                                        Content="{DynamicResource LocActEditar}"
+                                        Style="{StaticResource BotonSecundario}"
+                                        ToolTip="{DynamicResource LocTipActEditar}"
+                                        Margin="0,0,10,5"
+                                        IsEnabled="False"
+                                        Click="btnEditarActividad_Click"/>
+
+                                <Button x:Name="btnBajaActividad"
+                                        Content="{DynamicResource LocActEliminar}"
+                                        Style="{StaticResource BotonEliminar}"
+                                        ToolTip="{DynamicResource LocTipActEliminar}"
+                                        Margin="0,0,0,5"
+                                        IsEnabled="False"
+                                        Click="btnBajaActividad_Click"/>
+
+                            </WrapPanel>
+
+                            <Separator Margin="0,0,0,18"/>
+
+                            <!-- DESCRIPCIÓN -->
+
+                            <TextBlock Text="{DynamicResource LocActDescripcion}"
+                                       Style="{StaticResource TituloSeccion}"/>
+
+                            <TextBlock Text="{Binding DescripcionVisible}"
+                                       Style="{StaticResource ValorDato}"/>
+
+                            <Separator Margin="0,5,0,18"/>
+
+                            <!-- HORARIO Y RESPONSABLES -->
+
+                            <TextBlock Text="{DynamicResource LocActHorarioResp}"
+                                       Style="{StaticResource TituloSeccion}"/>
+
+                            <TextBlock Text="{DynamicResource LocActDiasRealizacion}"
+                                       Style="{StaticResource Etiqueta}"/>
+
+                            <TextBlock Text="{Binding TextoDias}"
+                                       Style="{StaticResource ValorDato}"/>
+
+                            <TextBlock Text="{DynamicResource LocActHorario}"
+                                       Style="{StaticResource Etiqueta}"/>
+
+                            <TextBlock Text="{Binding Horario}"
+                                       Style="{StaticResource ValorDato}"/>
+
+                            <TextBlock Text="{DynamicResource LocActMonitoresResp}"
+                                       Style="{StaticResource Etiqueta}"/>
+
+                            <ItemsControl ItemsSource="{Binding Monitores}">
+
+                                <ItemsControl.ItemTemplate>
+
+                                    <DataTemplate>
+
+                                        <StackPanel Orientation="Horizontal"
+                                                    Margin="0,0,0,8">
+
+                                            <TextBlock Text="&#xE77B;"
+                                                       FontFamily="Segoe MDL2 Assets"
+                                                       Foreground="{DynamicResource ThemeAccent}"
+                                                       Margin="0,0,10,0"/>
+
+                                            <TextBlock Text="{Binding}"
+                                                       FontSize="{DynamicResource FontSize14}"
+                                                       Foreground="{DynamicResource ThemeTextSecondary}"/>
+
+                                        </StackPanel>
+
+                                    </DataTemplate>
+
+                                </ItemsControl.ItemTemplate>
+
+                            </ItemsControl>
+
+                            <Separator Margin="0,15,0,18"/>
+
+                            <!-- PARTICIPANTES -->
+
+                            <TextBlock Text="{DynamicResource LocActParticipantes}"
+                                       Style="{StaticResource TituloSeccion}"/>
+
+                            <Grid Margin="0,0,0,18">
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+
+                                    <TextBlock Text="{DynamicResource LocActCupoMin}"
+                                               Style="{StaticResource Etiqueta}"/>
+
+                                    <TextBlock Text="{Binding CupoMinimoVisible}"
+                                               FontSize="{DynamicResource FontSize19}"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource ThemeTextPrimary}"/>
+
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1">
+
+                                    <TextBlock Text="{DynamicResource LocActCupoMax}"
+                                               Style="{StaticResource Etiqueta}"/>
+
+                                    <TextBlock Text="{Binding CupoMaximoVisible}"
+                                               FontSize="{DynamicResource FontSize19}"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource ThemeTextPrimary}"/>
+
+                                </StackPanel>
+
+                            </Grid>
+
+                            <TextBlock Text="{DynamicResource LocActDestinatarios}"
+                                       Style="{StaticResource Etiqueta}"/>
+
+                            <TextBlock Text="{Binding DestinatariosVisible}"
+                                       Style="{StaticResource ValorDato}"/>
+
+                            <Separator Margin="0,5,0,18"/>
+
+                            <!-- TARIFAS -->
+
+                            <TextBlock Text="{DynamicResource LocActTarifas}"
+                                       Style="{StaticResource TituloSeccion}"/>
+
+                            <Grid>
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+
+                                    <TextBlock Text="{DynamicResource LocActPrecioHora}"
+                                               Style="{StaticResource Etiqueta}"/>
+
+                                    <TextBlock Text="{Binding TextoPrecioHora}"
+                                               FontSize="{DynamicResource FontSize19}"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource ThemeTextPrimary}"
+                                               TextWrapping="Wrap"/>
+
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1">
+
+                                    <TextBlock Text="{DynamicResource LocActPrecioMes}"
+                                               Style="{StaticResource Etiqueta}"/>
+
+                                    <TextBlock Text="{Binding TextoPrecioMes}"
+                                               FontSize="{DynamicResource FontSize19}"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource ThemeTextPrimary}"
+                                               TextWrapping="Wrap"/>
+
+                                </StackPanel>
+
+                            </Grid>
+
+                            <Separator Margin="0,20,0,18"/>
+
+                            <!-- MATERIALES Y EQUIPAMIENTO -->
+
+                            <TextBlock Text="{DynamicResource LocActMateriales}"
+                                       Style="{StaticResource TituloSeccion}"/>
+
+                            <TextBlock Text="{Binding MaterialesVisibles}"
+                                       Style="{StaticResource ValorDato}"/>
+
+                        </StackPanel>
+
+                    </ScrollViewer>
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>
